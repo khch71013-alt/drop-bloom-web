@@ -1,0 +1,115 @@
+<!doctype html>
+<html data-web lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drop Bloom</title>
+<link rel="stylesheet" href="./game.css">
+<link rel="stylesheet" href="./puzzle/puzzle.css">
+<link rel="stylesheet" href="./masters/masters.css">
+<style>
+  aside .row { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+  .knob { display: grid; grid-template-columns: 1fr 80px 78px; gap: 6px; align-items: center; margin: 3px 0; }
+  .studio { display: grid; grid-template-columns: 92px 1fr; gap: 6px; align-items: center; margin: 0 0 4px; }
+  .pan { aspect-ratio: 1; border-radius: 5px; border: 2px solid transparent; padding: 0; }
+</style>
+<link rel="stylesheet" href="./ink.css">
+<script src="./masters/config.js"></script>
+</head>
+<body class="listing">
+<div id="loading"><div class="card"><div class="spinner"></div><div data-i18n="loading.preparing"></div></div></div>
+<div id="fatal"><div class="card"><h2 data-i18n="fatal.title"></h2><p id="fatalMsg"></p><p class="hint" data-i18n="fatal.hint"></p></div></div>
+<canvas data-room="studio"></canvas>
+<div id="left">
+  <div class="h" data-i18n="ms.headPaint"></div>
+  <div class="mtools" data-group="paint"><button type="button" class="tool" data-tool="drop" data-i18n-title="ms.tip.drop"><em>💧</em><span data-i18n="ms.tool.drop"></span></button><button type="button" class="tool" data-tool="grad" data-i18n-title="ms.tip.grad"><em>▤</em><span data-i18n="ms.tool.grad"></span></button><button type="button" class="tool" data-tool="spatter" data-i18n-title="ms.tip.spatter"><em>∴</em><span data-i18n="ms.tool.spatter"></span></button><button type="button" class="tool" data-tool="dry" data-i18n-title="ms.tip.dry"><em>≋</em><span data-i18n="ms.tool.dry"></span></button></div>
+  <div id="mPaintBox"><div id="mPalette"></div>
+  <div id="mPad" title="" data-i18n-title="pad.label"><div id="mKnob"></div></div></div>
+  <div id="mRangeBox"><label for="mRange" data-i18n="ms.range"></label><output id="mRangeNow"></output><div class="rg"><i class="s"></i><input type="range" id="mRange" min="0" max="100" step="1" data-i18n-title="ms.rangeTip"><i class="l"></i></div></div>
+  <div class="h" data-i18n="ms.headFx"></div>
+  <div class="mtools" data-group="fx"><button type="button" class="tool" data-tool="blow" data-i18n-title="ms.tip.blow"><em>〰</em><span data-i18n="ms.tool.blow"></span></button><button type="button" class="tool" data-tool="swirl" data-i18n-title="ms.tip.swirl"><em>🌀</em><span data-i18n="ms.tool.swirl"></span></button><button type="button" class="tool" data-tool="alcohol" data-i18n-title="ms.tip.alcohol"><em>◎</em><span data-i18n="ms.tool.alcohol"></span></button><button type="button" class="tool" data-tool="wrap" data-i18n-title="ms.tip.wrap"><em>⌗</em><span data-i18n="ms.tool.wrap"></span></button><button type="button" class="tool" data-tool="salt" data-i18n-title="ms.tip.salt"><em>✳</em><span data-i18n="ms.tool.salt"></span></button><button type="button" class="tool" data-tool="blot" data-i18n-title="ms.tip.blot"><em>☁</em><span data-i18n="ms.tool.blot"></span></button><button type="button" class="tool" data-tool="lift" data-i18n-title="ms.tip.lift"><em>⌫</em><span data-i18n="ms.tool.lift"></span></button><button type="button" class="tool" data-tool="mist" data-i18n-title="ms.tip.mist"><em>☂</em><span data-i18n="ms.tool.mist"></span></button></div>
+  <div class="h" data-i18n="ms.headMask"></div>
+  <div class="mtools" data-group="mask"><button type="button" class="tool" data-tool="mask" data-i18n-title="ms.tip.mask"><em>◌</em><span data-i18n="ms.tool.mask"></span></button></div>
+  <p class="keys" data-i18n="ms.keys"></p>
+</div>
+<main><div id="stage"><div id="mLens"><div id="mSheet"><canvas id="canvas"></canvas><canvas id="overlay"></canvas><canvas id="mOver"></canvas><div id="mOrig"></div><canvas id="mReveal"></canvas></div></div><i class="tape tl"></i><i class="tape tr"></i></div>
+  <div class="tilts"><button type="button" id="tiltL">←</button><button type="button" id="tiltR">→</button><button type="button" id="tiltU">↑</button><button type="button" id="tiltD">↓</button></div>
+  <div id="mZoom" data-i18n-title="ms.zoomTip"><button type="button" id="zoomOut">−</button><button type="button" id="zoomReset">100%</button><button type="button" id="zoomIn">+</button></div></main>
+<div id="right">
+  <div id="mName"></div><div id="mBy"></div>
+  <div class="h" data-i18n="ms.regionsHead"></div><button type="button" id="mLow" data-i18n-title="ms.lowTip" disabled></button><div id="mRegions"></div><div id="mHint"></div><div id="mScore"></div>
+  <div class="group tags">
+    <button type="button" id="mFinish" class="sign" data-i18n="ms.finish"></button>
+    <button type="button" id="mOrigBtn" data-i18n="ms.original"></button>
+    <button type="button" id="mUndo" data-i18n="pz.undo"></button>
+    <button type="button" id="mRestart" data-i18n="pz.reset"></button>
+    <button type="button" id="mList2" data-i18n="ms.list"></button>
+    <button type="button" id="mMuseum2" data-i18n="ms.museum"></button>
+    <button type="button" id="mHome" data-i18n="pz.home"></button>
+  </div>
+  <div class="foot"><select id="langSel"></select></div>
+</div>
+<div id="mListScreen"><canvas data-room="wall"></canvas>
+  <header><h1 data-i18n="ms.title"></h1><span id="mStars"></span><button type="button" id="mResume" hidden></button><button type="button" id="mMuseum" data-i18n="ms.museum"></button><button type="button" id="mHome2" data-i18n="pz.home"></button></header>
+  <p id="mIntro"></p>
+  <div id="mList"></div>
+</div>
+<dialog id="mWin"><form method="dialog" class="dlgBody">
+  <div class="blooms"><i></i><i></i><i></i><i></i></div><h2 data-i18n="pz.winTitle"></h2><div id="winStars"></div><div id="winBest" hidden></div>
+  <div class="cmp"><figure><div id="winMine"></div><figcaption data-i18n="ms.yours"></figcaption></figure><figure><div id="winCompare"></div><figcaption data-i18n="ms.painting"></figcaption></figure></div>
+  <p class="hint" id="winText"></p>
+  <div id="winLow" hidden></div>
+  <div class="row"><button type="button" id="winMuseum" data-i18n="ms.toMuseum"></button><button type="button" id="winGo" data-i18n="ms.keepGoing" hidden></button><button type="button" id="winAgain" data-i18n="pz.again"></button><button type="button" id="winList" data-i18n="ms.list"></button></div>
+  <div class="row"><button type="button" id="winGIF" data-i18n="export.gif"></button><button type="button" id="winPNG" data-i18n="export.png"></button></div>
+  <p class="hint" id="winMsg"></p>
+</form></dialog>
+<div id="toast"></div>
+<aside>
+  <h1>Wet Edge <span id="fps"></span> <span id="stageAt"></span></h1>
+  <div id="error"></div>
+  <div class="row" id="tools"></div>
+  <div id="washRow" hidden>
+    <div class="row" style="align-items:center">
+      <select id="washKind"><option value="flat">Flat wash</option><option value="graded">Graded wash</option><option value="variegated">Variegated</option><option value="around">Around what's painted</option></select>
+      <select id="washArea" style="flex:0 0 auto"><option value="lasso">Lasso</option><option value="rect">Rectangle</option><option value="shape">Click inside a shape</option><option value="scrub">Scrub over</option><option value="sheet">Whole sheet</option><option value="soften">Soften an edge</option></select>
+      <select id="washWith" style="flex:0 0 auto"><option value="paint">Paint</option><option value="water">Clean water</option><option value="dampen">Dampen only</option></select>
+    </div>
+    <div class="row" id="washVarRow" hidden><select id="washInto"><option value="">into…</option></select>
+      <select id="washDir" style="flex:0 0 auto"><option value="down">down</option><option value="across">across</option><option value="patches">in patches</option></select></div>
+    <label class="studio" id="washScrubRow" hidden><span>Scrub width</span><input id="washScrub" type="range" min="8" max="150" step="1" value="40"></label>
+    <label class="studio" id="washFadeRow"><span>Fades to</span><input id="washFade" type="range" min="0" max="2" step="0.01" value="0.2"></label>
+    <label class="hint" id="washPaperRow">paper <select id="washPaper" style="flex:0 0 auto"><option value="moist">moist (satin)</option><option value="wet">wet (shiny)</option></select></label>
+    <label class="hint" id="washMistRow"><input id="washMist" type="checkbox" checked> dampen the paper first</label>
+    <label class="hint" id="washAroundRow"><input id="washAround" type="checkbox"> go around what's painted</label>
+    <p class="hint doc" id="washHint"></p>
+  </div>
+  <div class="row" id="magnetRow" hidden><select id="magnetShape" style="flex:0 0 auto"></select></div>
+  <div id="palette"></div>
+  <div class="row" style="align-items:center; margin-bottom:4px">
+    <button id="mixToggle">Mix</button>
+    <button id="editPigment">Edit pigment</button>
+  </div>
+  <div id="pigEditor" hidden></div>
+  <div id="wells"></div>
+  <div id="wellMsg" class="hint"></div>
+  <div id="brushLabel" class="hint"></div>
+  <div class="row" style="align-items:center; margin-bottom:4px"><select id="brushType"></select></div>
+  <div id="studio"></div>
+  <div id="loadWrap"><div id="loadBar"></div></div>
+  <div id="pigWrap"><div id="pigBar"></div></div>
+  <div class="row"><select id="paperType"></select><select id="tone" style="flex:0 0 auto"></select></div>
+  <div class="row" id="sheetActions"></div>
+  <div class="row" id="historyActions"></div>
+  <details id="fileMenu"><summary>File</summary><div class="row" id="fileActions"></div></details>
+  <details id="brushDetails"><summary>Build: brush</summary><div id="brushKnobs"></div></details>
+  <details id="paperDetails"><summary>Build: paper</summary><div id="paperKnobs"></div></details>
+  <input id="openInput" type="file" accept=".wcpaint" hidden>
+  <p class="hint" id="keys"></p>
+  <label class="hint labToggle"><input type="checkbox" id="labToggle"> Show the lab</label>
+  <div id="lab" hidden><p class="hint doc"><button id="reset">Reset knobs</button></p><div id="knobs"></div></div>
+</aside>
+<script type="module" src="../src/main.js"></script>
+<script type="module" src="./ink.js"></script>
+<script type="module" src="./masters/masters.js"></script>
+</body>
+</html>

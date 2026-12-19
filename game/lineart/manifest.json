@@ -1,0 +1,1112 @@
+[
+  {
+    "id": "pear",
+    "title": "배와 사과",
+    "title_en": "Pear and apple",
+    "title_ja": "洋梨とりんご",
+    "title_zh": "梨与苹果",
+    "title_zh-TW": "梨與蘋果",
+    "title_de": "Birne und Apfel",
+    "title_fr": "Poire et pomme",
+    "title_es": "Pera y manzana",
+    "title_pt": "Pera e maçã",
+    "title_ru": "Груша и яблоко",
+    "file": "pear.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.33,
+        "y": 0.56,
+        "note": "배 몸통에 노랑을 묽게"
+      },
+      {
+        "x": 0.33,
+        "y": 0.72,
+        "note": "배 아래쪽에 진한 색 한 방울 더"
+      },
+      {
+        "x": 0.65,
+        "y": 0.62,
+        "note": "사과에 빨강"
+      },
+      {
+        "x": 0.25,
+        "y": 0.2,
+        "note": "잎에 초록 작은 방울"
+      }
+    ]
+  },
+  {
+    "id": "balloons",
+    "title": "풍선 셋",
+    "title_en": "Three balloons",
+    "title_ja": "風船三つ",
+    "title_zh": "三个气球",
+    "title_zh-TW": "三個氣球",
+    "title_de": "Drei Luftballons",
+    "title_fr": "Trois ballons",
+    "title_es": "Tres globos",
+    "title_pt": "Três balões",
+    "title_ru": "Три шарика",
+    "file": "balloons.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.5,
+        "y": 0.26,
+        "note": "가운데 풍선, 물 많게"
+      },
+      {
+        "x": 0.31,
+        "y": 0.32,
+        "note": "왼쪽 풍선, 다른 색"
+      },
+      {
+        "x": 0.68,
+        "y": 0.34,
+        "note": "오른쪽 풍선"
+      },
+      {
+        "x": 0.5,
+        "y": 0.75,
+        "note": "끈 근처에 물만 한 방울"
+      }
+    ]
+  },
+  {
+    "id": "hills",
+    "title": "구름 언덕",
+    "title_en": "Cloudy hills",
+    "title_ja": "雲の丘",
+    "title_zh": "云下山丘",
+    "title_zh-TW": "雲下山丘",
+    "title_de": "Hügel unter Wolken",
+    "title_fr": "Collines nuageuses",
+    "title_es": "Colinas con nubes",
+    "title_pt": "Colinas e nuvens",
+    "title_ru": "Холмы и облака",
+    "file": "hills.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.5,
+        "y": 0.1,
+        "note": "하늘에 파랑을 아주 묽게"
+      },
+      {
+        "x": 0.23,
+        "y": 0.26,
+        "note": "구름에 물만"
+      },
+      {
+        "x": 0.61,
+        "y": 0.88,
+        "note": "앞 언덕에 초록"
+      },
+      {
+        "x": 0.22,
+        "y": 0.77,
+        "note": "뒷 언덕에 다른 초록"
+      }
+    ]
+  },
+  {
+    "id": "hydrangea",
+    "title": "수국 한 송이",
+    "title_en": "A hydrangea",
+    "title_ja": "あじさい一輪",
+    "title_zh": "一朵绣球花",
+    "title_zh-TW": "一朵繡球花",
+    "title_de": "Eine Hortensie",
+    "title_fr": "Un hortensia",
+    "title_es": "Una hortensia",
+    "title_pt": "Uma hortênsia",
+    "title_ru": "Гортензия",
+    "file": "hydrangea.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.47,
+        "y": 0.42,
+        "note": "가운데 꽃에 파랑"
+      },
+      {
+        "x": 0.6,
+        "y": 0.2,
+        "note": "위쪽 꽃에 분홍"
+      },
+      {
+        "x": 0.3,
+        "y": 0.45,
+        "note": "왼쪽 꽃에 보라"
+      },
+      {
+        "x": 0.3,
+        "y": 0.75,
+        "note": "잎에 초록"
+      }
+    ]
+  },
+  {
+    "id": "jellyfish",
+    "title": "해파리",
+    "title_en": "Jellyfish",
+    "title_ja": "くらげ",
+    "title_zh": "水母",
+    "title_zh-TW": "水母",
+    "title_de": "Qualle",
+    "title_fr": "Méduse",
+    "title_es": "Medusa",
+    "title_pt": "Água-viva",
+    "title_ru": "Медуза",
+    "file": "jellyfish.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.33,
+        "y": 0.28,
+        "note": "갓에 보라를 묽게"
+      },
+      {
+        "x": 0.33,
+        "y": 0.28,
+        "note": "갓이 축축해지면 물만 한 방울"
+      },
+      {
+        "x": 0.5,
+        "y": 0.7,
+        "note": "촉수에 터코이즈"
+      },
+      {
+        "x": 0.75,
+        "y": 0.3,
+        "note": "물속에 파랑, 물 많게"
+      }
+    ]
+  },
+  {
+    "id": "poppies",
+    "title": "양귀비 들판",
+    "title_en": "Poppy field",
+    "title_ja": "ひなげしの野",
+    "title_zh": "罂粟花田",
+    "title_zh-TW": "罌粟花田",
+    "title_de": "Mohnfeld",
+    "title_fr": "Champ de coquelicots",
+    "title_es": "Campo de amapolas",
+    "title_pt": "Campo de papoulas",
+    "title_ru": "Маковое поле",
+    "file": "poppies.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.5,
+        "y": 0.3,
+        "note": "가운데 꽃에 빨강, 물 많게"
+      },
+      {
+        "x": 0.2,
+        "y": 0.44,
+        "note": "왼쪽 꽃"
+      },
+      {
+        "x": 0.78,
+        "y": 0.5,
+        "note": "오른쪽 꽃"
+      },
+      {
+        "x": 0.15,
+        "y": 0.15,
+        "note": "구름에 물만"
+      }
+    ]
+  },
+  {
+    "id": "cherry",
+    "title": "벚꽃 가지",
+    "title_en": "Cherry blossom branch",
+    "title_ja": "桜の枝",
+    "title_zh": "樱花枝",
+    "title_zh-TW": "櫻花枝",
+    "title_de": "Kirschblütenzweig",
+    "title_fr": "Branche de cerisier en fleurs",
+    "title_es": "Rama de cerezo en flor",
+    "title_pt": "Ramo de cerejeira",
+    "title_ru": "Ветка сакуры",
+    "file": "cherry.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.24,
+        "y": 0.35,
+        "note": "꽃에 분홍을 묽게"
+      },
+      {
+        "x": 0.55,
+        "y": 0.4,
+        "note": "옆 꽃"
+      },
+      {
+        "x": 0.37,
+        "y": 0.65,
+        "note": "아래 꽃"
+      },
+      {
+        "x": 0.64,
+        "y": 0.73,
+        "note": "한 송이는 물 많게"
+      }
+    ]
+  },
+  {
+    "id": "dandelion",
+    "title": "민들레 홀씨",
+    "title_en": "Dandelion clock",
+    "title_ja": "たんぽぽの綿毛",
+    "title_zh": "蒲公英",
+    "title_zh-TW": "蒲公英",
+    "title_de": "Pusteblume",
+    "title_fr": "Pissenlit",
+    "title_es": "Diente de león",
+    "title_pt": "Dente-de-leão",
+    "title_ru": "Одуванчик",
+    "file": "dandelion.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.32,
+        "y": 0.35,
+        "note": "홀씨 머리에 회색을 묽게"
+      },
+      {
+        "x": 0.15,
+        "y": 0.72,
+        "note": "잎에 초록"
+      },
+      {
+        "x": 0.75,
+        "y": 0.3,
+        "note": "날아가는 홀씨 쪽에 물만"
+      }
+    ]
+  },
+  {
+    "id": "sunflower",
+    "title": "해바라기",
+    "title_en": "Sunflower",
+    "title_ja": "ひまわり",
+    "title_zh": "向日葵",
+    "title_zh-TW": "向日葵",
+    "title_de": "Sonnenblume",
+    "title_fr": "Tournesol",
+    "title_es": "Girasol",
+    "title_pt": "Girassol",
+    "title_ru": "Подсолнух",
+    "file": "sunflower.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.46,
+        "y": 0.13,
+        "note": "꽃잎에 노랑"
+      },
+      {
+        "x": 0.65,
+        "y": 0.34,
+        "note": "다른 꽃잎에 노랑"
+      },
+      {
+        "x": 0.46,
+        "y": 0.39,
+        "note": "중심에 엄버 진하게"
+      },
+      {
+        "x": 0.67,
+        "y": 0.8,
+        "note": "잎에 초록"
+      }
+    ]
+  },
+  {
+    "id": "tulips",
+    "title": "튤립 다섯 송이",
+    "title_en": "Five tulips",
+    "title_ja": "チューリップ五本",
+    "title_zh": "五朵郁金香",
+    "title_zh-TW": "五朵鬱金香",
+    "title_de": "Fünf Tulpen",
+    "title_fr": "Cinq tulipes",
+    "title_es": "Cinco tulipanes",
+    "title_pt": "Cinco tulipas",
+    "title_ru": "Пять тюльпанов",
+    "file": "tulips.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.29,
+        "y": 0.31,
+        "note": "빨강"
+      },
+      {
+        "x": 0.48,
+        "y": 0.24,
+        "note": "노랑"
+      },
+      {
+        "x": 0.68,
+        "y": 0.31,
+        "note": "분홍"
+      },
+      {
+        "x": 0.17,
+        "y": 0.52,
+        "note": "보라"
+      }
+    ]
+  },
+  {
+    "id": "lemons",
+    "title": "레몬 셋",
+    "title_en": "Three lemons",
+    "title_ja": "レモン三つ",
+    "title_zh": "三个柠檬",
+    "title_zh-TW": "三個檸檬",
+    "title_de": "Drei Zitronen",
+    "title_fr": "Trois citrons",
+    "title_es": "Tres limones",
+    "title_pt": "Três limões",
+    "title_ru": "Три лимона",
+    "file": "lemons.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.25,
+        "y": 0.56,
+        "note": "레몬에 노랑"
+      },
+      {
+        "x": 0.52,
+        "y": 0.57,
+        "note": "가운데 레몬, 노랑 두 번"
+      },
+      {
+        "x": 0.76,
+        "y": 0.54,
+        "note": "오른쪽 레몬"
+      },
+      {
+        "x": 0.35,
+        "y": 0.28,
+        "note": "잎에 초록"
+      }
+    ]
+  },
+  {
+    "id": "grapes",
+    "title": "포도 한 송이",
+    "title_en": "A bunch of grapes",
+    "title_ja": "ぶどう一房",
+    "title_zh": "一串葡萄",
+    "title_zh-TW": "一串葡萄",
+    "title_de": "Eine Weintraube",
+    "title_fr": "Une grappe de raisin",
+    "title_es": "Un racimo de uvas",
+    "title_pt": "Um cacho de uvas",
+    "title_ru": "Гроздь винограда",
+    "file": "grapes.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.46,
+        "y": 0.36,
+        "note": "알맹이에 보라"
+      },
+      {
+        "x": 0.45,
+        "y": 0.52,
+        "note": "다른 알맹이에 파랑"
+      },
+      {
+        "x": 0.56,
+        "y": 0.58,
+        "note": "한 알은 물 많게"
+      },
+      {
+        "x": 0.69,
+        "y": 0.25,
+        "note": "잎에 초록"
+      }
+    ]
+  },
+  {
+    "id": "teacup",
+    "title": "찻잔과 레몬",
+    "title_en": "Teacup and lemon",
+    "title_ja": "ティーカップとレモン",
+    "title_zh": "茶杯与柠檬",
+    "title_zh-TW": "茶杯與檸檬",
+    "title_de": "Teetasse und Zitrone",
+    "title_fr": "Tasse de thé et citron",
+    "title_es": "Taza de té y limón",
+    "title_pt": "Xícara de chá e limão",
+    "title_ru": "Чашка чая и лимон",
+    "file": "teacup.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.42,
+        "y": 0.54,
+        "note": "찻물에 엄버"
+      },
+      {
+        "x": 0.41,
+        "y": 0.76,
+        "note": "받침에 파랑을 묽게"
+      },
+      {
+        "x": 0.77,
+        "y": 0.68,
+        "note": "레몬 조각에 노랑"
+      },
+      {
+        "x": 0.5,
+        "y": 0.9,
+        "note": "탁자에 물만"
+      }
+    ]
+  },
+  {
+    "id": "lighthouse",
+    "title": "해질녘 등대",
+    "title_en": "Lighthouse at sunset",
+    "title_ja": "夕暮れの灯台",
+    "title_zh": "夕阳下的灯塔",
+    "title_zh-TW": "夕陽下的燈塔",
+    "title_de": "Leuchtturm bei Sonnenuntergang",
+    "title_fr": "Phare au coucher du soleil",
+    "title_es": "Faro al atardecer",
+    "title_pt": "Farol ao pôr do sol",
+    "title_ru": "Маяк на закате",
+    "file": "lighthouse.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.52,
+        "y": 0.25,
+        "note": "하늘에 주황, 물 많게"
+      },
+      {
+        "x": 0.75,
+        "y": 0.55,
+        "note": "해에 노랑"
+      },
+      {
+        "x": 0.57,
+        "y": 0.77,
+        "note": "바다에 울트라마린"
+      },
+      {
+        "x": 0.27,
+        "y": 0.66,
+        "note": "바위에 엄버"
+      }
+    ]
+  },
+  {
+    "id": "mountains",
+    "title": "안개 산맥",
+    "title_en": "Misty mountains",
+    "title_ja": "霧の山並み",
+    "title_zh": "雾中群山",
+    "title_zh-TW": "霧中群山",
+    "title_de": "Berge im Nebel",
+    "title_fr": "Montagnes dans la brume",
+    "title_es": "Montañas en la niebla",
+    "title_pt": "Montanhas na neblina",
+    "title_ru": "Горы в тумане",
+    "file": "mountains.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.5,
+        "y": 0.18,
+        "note": "하늘에 파랑을 아주 묽게"
+      },
+      {
+        "x": 0.46,
+        "y": 0.4,
+        "note": "먼 산에 울트라마린 묽게"
+      },
+      {
+        "x": 0.52,
+        "y": 0.54,
+        "note": "앞 산에 진하게"
+      },
+      {
+        "x": 0.5,
+        "y": 0.7,
+        "note": "호수에 물만"
+      }
+    ]
+  },
+  {
+    "id": "moonforest",
+    "title": "달밤의 숲",
+    "title_en": "Moonlit forest",
+    "title_ja": "月夜の森",
+    "title_zh": "月夜森林",
+    "title_zh-TW": "月夜森林",
+    "title_de": "Wald im Mondlicht",
+    "title_fr": "Forêt au clair de lune",
+    "title_es": "Bosque a la luz de la luna",
+    "title_pt": "Floresta ao luar",
+    "title_ru": "Лес в лунном свете",
+    "file": "moonforest.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.3,
+        "y": 0.12,
+        "note": "하늘에 남색, 물 많게"
+      },
+      {
+        "x": 0.2,
+        "y": 0.65,
+        "note": "나무에 페릴렌 그린"
+      },
+      {
+        "x": 0.82,
+        "y": 0.69,
+        "note": "다른 나무"
+      },
+      {
+        "x": 0.51,
+        "y": 0.72,
+        "note": "가운데 나무"
+      }
+    ]
+  },
+  {
+    "id": "anemone",
+    "title": "말미잘과 산호",
+    "title_en": "Anemone and coral",
+    "title_ja": "イソギンチャクとサンゴ",
+    "title_zh": "海葵与珊瑚",
+    "title_zh-TW": "海葵與珊瑚",
+    "title_de": "Seeanemone und Koralle",
+    "title_fr": "Anémone et corail",
+    "title_es": "Anémona y coral",
+    "title_pt": "Anêmona e coral",
+    "title_ru": "Актиния и коралл",
+    "file": "anemone.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.33,
+        "y": 0.5,
+        "note": "촉수에 분홍"
+      },
+      {
+        "x": 0.33,
+        "y": 0.8,
+        "note": "몸통에 주황"
+      },
+      {
+        "x": 0.73,
+        "y": 0.67,
+        "note": "산호에 터코이즈"
+      },
+      {
+        "x": 0.17,
+        "y": 0.19,
+        "note": "물고기에 노랑 작은 방울"
+      }
+    ]
+  },
+  {
+    "id": "koi",
+    "title": "연못의 코이",
+    "title_en": "Koi in a pond",
+    "title_ja": "池の錦鯉",
+    "title_zh": "池中锦鲤",
+    "title_zh-TW": "池中錦鯉",
+    "title_de": "Kois im Teich",
+    "title_fr": "Carpes koï dans l’étang",
+    "title_es": "Kois en el estanque",
+    "title_pt": "Carpas koi no lago",
+    "title_ru": "Кои в пруду",
+    "file": "koi.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.26,
+        "y": 0.45,
+        "note": "왼쪽 코이에 주황"
+      },
+      {
+        "x": 0.8,
+        "y": 0.52,
+        "note": "오른쪽 코이에 적색 산화철"
+      },
+      {
+        "x": 0.49,
+        "y": 0.19,
+        "note": "연잎에 초록"
+      },
+      {
+        "x": 0.5,
+        "y": 0.5,
+        "note": "물에 파랑을 묽게"
+      }
+    ]
+  },
+  {
+    "id": "cat",
+    "title": "잠든 고양이",
+    "title_en": "Sleeping cat",
+    "title_ja": "眠る猫",
+    "title_zh": "睡着的猫",
+    "title_zh-TW": "睡著的貓",
+    "title_de": "Schlafende Katze",
+    "title_fr": "Chat endormi",
+    "title_es": "Gato dormido",
+    "title_pt": "Gato dormindo",
+    "title_ru": "Спящая кошка",
+    "file": "cat.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.4,
+        "y": 0.55,
+        "note": "몸통에 엄버를 묽게"
+      },
+      {
+        "x": 0.68,
+        "y": 0.5,
+        "note": "머리에 같은 색"
+      },
+      {
+        "x": 0.58,
+        "y": 0.33,
+        "note": "귀에 분홍 작은 방울"
+      }
+    ]
+  },
+  {
+    "id": "hotair",
+    "title": "열기구와 구름",
+    "title_en": "Hot-air balloon",
+    "title_ja": "気球と雲",
+    "title_zh": "热气球与云",
+    "title_zh-TW": "熱氣球與雲",
+    "title_de": "Heißluftballon und Wolken",
+    "title_fr": "Montgolfière et nuages",
+    "title_es": "Globo aerostático y nubes",
+    "title_pt": "Balão e nuvens",
+    "title_ru": "Воздушный шар и облака",
+    "file": "hotair.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.45,
+        "y": 0.34,
+        "note": "한 칸에 빨강"
+      },
+      {
+        "x": 0.55,
+        "y": 0.34,
+        "note": "옆 칸에 노랑"
+      },
+      {
+        "x": 0.16,
+        "y": 0.51,
+        "note": "구름에 물만"
+      },
+      {
+        "x": 0.5,
+        "y": 0.88,
+        "note": "바구니에 엄버"
+      }
+    ]
+  },
+  {
+    "id": "cactus",
+    "title": "꽃 핀 선인장",
+    "title_en": "Cactus in bloom",
+    "title_ja": "花咲くサボテン",
+    "title_zh": "开花的仙人掌",
+    "title_zh-TW": "開花的仙人掌",
+    "title_de": "Blühender Kaktus",
+    "title_fr": "Cactus en fleur",
+    "title_es": "Cactus en flor",
+    "title_pt": "Cacto em flor",
+    "title_ru": "Цветущий кактус",
+    "file": "cactus.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.49,
+        "y": 0.45,
+        "note": "몸통에 초록을 묽게"
+      },
+      {
+        "x": 0.49,
+        "y": 0.73,
+        "note": "화분에 적색 산화철"
+      },
+      {
+        "x": 0.5,
+        "y": 0.2,
+        "note": "꽃에 분홍 작은 방울"
+      },
+      {
+        "x": 0.49,
+        "y": 0.6,
+        "note": "몸통 아래에 진한 초록 한 방울"
+      }
+    ]
+  },
+  {
+    "id": "sailboat",
+    "title": "돛단배",
+    "title_en": "Sailboat",
+    "title_ja": "ヨット",
+    "title_zh": "帆船",
+    "title_zh-TW": "帆船",
+    "title_de": "Segelboot",
+    "title_fr": "Voilier",
+    "title_es": "Velero",
+    "title_pt": "Veleiro",
+    "title_ru": "Парусник",
+    "file": "sailboat.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.29,
+        "y": 0.45,
+        "note": "큰 돛에 파랑을 아주 묽게"
+      },
+      {
+        "x": 0.44,
+        "y": 0.72,
+        "note": "배 몸체에 빨강"
+      },
+      {
+        "x": 0.5,
+        "y": 0.86,
+        "note": "바다에 울트라마린, 물 많게"
+      },
+      {
+        "x": 0.78,
+        "y": 0.2,
+        "note": "구름에 물만"
+      }
+    ]
+  },
+  {
+    "id": "strawberries",
+    "title": "딸기 셋",
+    "title_en": "Three strawberries",
+    "title_ja": "いちご三つ",
+    "title_zh": "三颗草莓",
+    "title_zh-TW": "三顆草莓",
+    "title_de": "Drei Erdbeeren",
+    "title_fr": "Trois fraises",
+    "title_es": "Tres fresas",
+    "title_pt": "Três morangos",
+    "title_ru": "Три клубники",
+    "file": "strawberries.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.52,
+        "y": 0.45,
+        "note": "가운데 딸기에 빨강, 물 많게"
+      },
+      {
+        "x": 0.28,
+        "y": 0.62,
+        "note": "왼쪽 딸기"
+      },
+      {
+        "x": 0.77,
+        "y": 0.68,
+        "note": "오른쪽 딸기"
+      },
+      {
+        "x": 0.23,
+        "y": 0.25,
+        "note": "잎에 초록"
+      }
+    ]
+  },
+  {
+    "id": "umbrella",
+    "title": "비 오는 날 우산",
+    "title_en": "Umbrella in the rain",
+    "title_ja": "雨の日の傘",
+    "title_zh": "雨中的伞",
+    "title_zh-TW": "雨中的傘",
+    "title_de": "Regenschirm im Regen",
+    "title_fr": "Parapluie sous la pluie",
+    "title_es": "Paraguas bajo la lluvia",
+    "title_pt": "Guarda-chuva na chuva",
+    "title_ru": "Зонт под дождём",
+    "file": "umbrella.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.47,
+        "y": 0.33,
+        "note": "우산에 빨강, 물 많게"
+      },
+      {
+        "x": 0.66,
+        "y": 0.26,
+        "note": "옆 칸에 다른 색"
+      },
+      {
+        "x": 0.25,
+        "y": 0.41,
+        "note": "빗방울에 파랑을 묽게"
+      },
+      {
+        "x": 0.12,
+        "y": 0.2,
+        "note": "빗방울에 물만"
+      }
+    ]
+  },
+  {
+    "id": "fox",
+    "title": "앉은 여우",
+    "title_en": "Sitting fox",
+    "title_ja": "すわるきつね",
+    "title_zh": "坐着的狐狸",
+    "title_zh-TW": "坐著的狐狸",
+    "title_de": "Sitzender Fuchs",
+    "title_fr": "Renard assis",
+    "title_es": "Zorro sentado",
+    "title_pt": "Raposa sentada",
+    "title_ru": "Сидящая лиса",
+    "file": "fox.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.6,
+        "y": 0.6,
+        "note": "몸통에 적색 산화철을 묽게"
+      },
+      {
+        "x": 0.29,
+        "y": 0.68,
+        "note": "꼬리에 같은 색"
+      },
+      {
+        "x": 0.62,
+        "y": 0.21,
+        "note": "귀에 분홍 작은 방울"
+      },
+      {
+        "x": 0.62,
+        "y": 0.4,
+        "note": "얼굴에 물만"
+      }
+    ]
+  },
+  {
+    "id": "pumpkins",
+    "title": "호박 셋",
+    "title_en": "Three pumpkins",
+    "title_ja": "かぼちゃ三つ",
+    "title_zh": "三个南瓜",
+    "title_zh-TW": "三個南瓜",
+    "title_de": "Drei Kürbisse",
+    "title_fr": "Trois citrouilles",
+    "title_es": "Tres calabazas",
+    "title_pt": "Três abóboras",
+    "title_ru": "Три тыквы",
+    "file": "pumpkins.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.33,
+        "y": 0.47,
+        "note": "큰 호박에 노랑, 물 많게"
+      },
+      {
+        "x": 0.33,
+        "y": 0.47,
+        "note": "젖었을 때 적색 산화철 한 방울"
+      },
+      {
+        "x": 0.75,
+        "y": 0.61,
+        "note": "오른쪽 호박"
+      },
+      {
+        "x": 0.48,
+        "y": 0.74,
+        "note": "작은 호박에 노랑"
+      },
+      {
+        "x": 0.13,
+        "y": 0.77,
+        "note": "잎에 초록"
+      }
+    ]
+  },
+  {
+    "id": "whale",
+    "title": "고래",
+    "title_en": "Whale",
+    "title_ja": "くじら",
+    "title_zh": "鲸鱼",
+    "title_zh-TW": "鯨魚",
+    "title_de": "Wal",
+    "title_fr": "Baleine",
+    "title_es": "Ballena",
+    "title_pt": "Baleia",
+    "title_ru": "Кит",
+    "file": "whale.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.43,
+        "y": 0.55,
+        "note": "몸통에 파랑, 물 많게"
+      },
+      {
+        "x": 0.4,
+        "y": 0.76,
+        "note": "배에 물만"
+      },
+      {
+        "x": 0.57,
+        "y": 0.14,
+        "note": "물줄기에 터코이즈 작은 방울"
+      },
+      {
+        "x": 0.75,
+        "y": 0.25,
+        "note": "거품에 파랑을 묽게"
+      }
+    ]
+  },
+  {
+    "id": "peony",
+    "title": "작약",
+    "title_en": "Peony",
+    "title_ja": "芍薬",
+    "title_zh": "牡丹",
+    "title_zh-TW": "牡丹",
+    "title_de": "Pfingstrose",
+    "title_fr": "Pivoine",
+    "title_es": "Peonía",
+    "title_pt": "Peônia",
+    "title_ru": "Пион",
+    "file": "peony.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.48,
+        "y": 0.55,
+        "note": "가운데에 분홍, 물 많게"
+      },
+      {
+        "x": 0.34,
+        "y": 0.54,
+        "note": "바깥 꽃잎에 묽게"
+      },
+      {
+        "x": 0.62,
+        "y": 0.54,
+        "note": "반대쪽 꽃잎"
+      },
+      {
+        "x": 0.2,
+        "y": 0.47,
+        "note": "잎에 초록"
+      },
+      {
+        "x": 0.84,
+        "y": 0.8,
+        "note": "오른쪽 잎"
+      }
+    ]
+  },
+  {
+    "id": "teapot",
+    "title": "찻주전자와 잔 둘",
+    "title_en": "Teapot and two cups",
+    "title_ja": "ティーポットとカップ",
+    "title_zh": "茶壶和两只杯子",
+    "title_zh-TW": "茶壺和兩只杯子",
+    "title_de": "Teekanne und zwei Tassen",
+    "title_fr": "Théière et deux tasses",
+    "title_es": "Tetera y dos tazas",
+    "title_pt": "Bule e duas xícaras",
+    "title_ru": "Чайник и две чашки",
+    "file": "teapot.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.5,
+        "y": 0.52,
+        "note": "주전자에 터코이즈를 묽게"
+      },
+      {
+        "x": 0.5,
+        "y": 0.26,
+        "note": "뚜껑에 같은 색"
+      },
+      {
+        "x": 0.22,
+        "y": 0.71,
+        "note": "왼쪽 잔"
+      },
+      {
+        "x": 0.78,
+        "y": 0.71,
+        "note": "오른쪽 잔에 다른 색"
+      }
+    ]
+  },
+  {
+    "id": "goldfish",
+    "title": "금붕어 둘",
+    "title_en": "Two goldfish",
+    "title_ja": "金魚二匹",
+    "title_zh": "两条金鱼",
+    "title_zh-TW": "兩條金魚",
+    "title_de": "Zwei Goldfische",
+    "title_fr": "Deux poissons rouges",
+    "title_es": "Dos peces dorados",
+    "title_pt": "Dois peixinhos dourados",
+    "title_ru": "Две золотые рыбки",
+    "file": "goldfish.png",
+    "source": "AI-generated: Scenario, GPT Image 2.5 Flare, 2048x1536, 2026-10-31 (10 more 2026-11-05); cleaned with scripts/prep-lineart.mjs (sensitivity 0.5). Disclose as pre-generated AI content on Steam.",
+    "hints": [
+      {
+        "x": 0.22,
+        "y": 0.42,
+        "note": "왼쪽 금붕어에 주황, 물 많게"
+      },
+      {
+        "x": 0.79,
+        "y": 0.65,
+        "note": "오른쪽 금붕어에 빨강을 묽게"
+      },
+      {
+        "x": 0.12,
+        "y": 0.35,
+        "note": "꼬리에 물만"
+      },
+      {
+        "x": 0.84,
+        "y": 0.22,
+        "note": "거품에 파랑"
+      }
+    ]
+  }
+]

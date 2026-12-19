@@ -1,0 +1,130 @@
+/* 펜화 화면 (12-17): black pen lines on white, like the museum; the paint is the only colour. Loaded last, over the wooden
+   desk of game.css / puzzle.css / masters.css. The rooms behind the screens are drawn by ink.js (canvas[data-room]).
+   One colour is kept for a warning: the orange of a part with a low sync. */
+:root:root { --ink: #161616; --ink-dim: #5c5c5a; --chalk: #161616; --chalk-dim: #5c5c5a; --accent: #161616; --accent-ink: #161616; --paper: #fdfdfb; --soft: #efefec; --wob: 255px 15px 225px 15px / 15px 225px 15px 255px; }
+html { background: #fdfdfb; } html body { background: transparent; }
+body *:not(.chip) { text-shadow: none !important; }
+canvas[data-room] { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } body > canvas[data-room] { position: fixed; z-index: -1; }
+input[type=range] { accent-color: #161616; filter: grayscale(1); }
+select { border-bottom: 1.5px solid var(--ink); }
+#title button, #mIntro, .mcard span, #mWin p, #mHint, #mScore { word-break: keep-all; overflow-wrap: anywhere; }
+:focus-visible { outline: 1.6px dashed var(--ink); outline-offset: 3px; }
+.ic { width: 22px; height: 22px; display: block; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; } .ic .f { fill: currentColor; stroke: none; }
+
+/* notes, cards, dialogs: white with a pen line and a flat shadow */
+#loading, #fatal { background: #fdfdfb; }
+#loading .card { background: none; transform: none; filter: none; } #loading .spinner { width: 30px; height: 30px; border: 2.5px solid var(--ink); border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; border-top-left-radius: 0; rotate: 45deg; animation: inkdrop 1.5s ease-in-out infinite; background: linear-gradient(var(--ink), var(--ink)) bottom right / 100% 0% no-repeat; }
+@keyframes inkdrop { 0% { background-size: 100% 0%; } 70%, 100% { background-size: 100% 100%; } }
+#fatal .card, dialog, #toast, #coach .bubble { background: var(--paper); border: 2px solid var(--ink); box-shadow: 6px 7px 0 rgba(22,22,22,.14); border-radius: 0; }
+dialog::before { display: none; } dialog::backdrop { background: rgba(253,253,251,.72); }
+dialog button:hover:not(:disabled), #coach .acts button:hover { background: var(--soft); } #coach .bubble { min-height: 0; transform: none; filter: none; padding: 16px 20px; }
+dialog button.primary, #winMuseum:not([hidden]), #winNext, #mHint .use.on { background: var(--ink) !important; color: #fff; } dialog button.primary:hover, #winMuseum:hover, #winNext:hover { background: #444 !important; }
+.tape { background: rgba(253,253,251,.82); border: 1.3px solid var(--ink); filter: none; height: 17px; width: 92px; }
+.work, #bookGrid .page { box-shadow: none; border: 1.5px solid var(--ink); transform: none !important; } .work.done { outline: 1.5px solid var(--ink); outline-offset: 3px; } .work .badge { border-color: var(--ink); color: var(--ink); }
+#bookGrid .page.filled::after { color: #fff; } #tryList li.met i { color: #fff; } #infoText { background: var(--soft); } .hint-dot { background: rgba(253,253,251,.7); }
+
+/* ---- title screen: the entrance of an exhibition */
+#title { background: #fdfdfb; padding: 0; gap: 0; grid-template-columns: minmax(0, 1fr) minmax(330px, 33vw); grid-template-rows: 100%; }
+#title .wall { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; gap: 2.3vw; padding: 0 0 13vh 5vw; }
+.inkFrame { position: relative; flex: none; padding: 0; border: 2.2px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; }
+.inkFrame::before { content: ""; position: absolute; inset: 7px; border: 1.1px solid var(--ink); pointer-events: none; }   /* the frame's inner edge */
+.inkFrame::after { content: ""; position: absolute; inset: -2px -8px; border-block: 1px solid rgba(22,22,22,.55); pointer-events: none; }   /* strokes running past the corners */
+.inkFrame .art { display: block; position: relative; overflow: hidden; } .inkFrame .art > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+.inkFrame.big { --h: min(58vh, 30vw / var(--ar, .75)); padding: clamp(22px, 3.4vh, 34px); } .inkFrame.big .art { height: var(--h); width: calc(var(--h) * var(--ar, .75)); }
+#lobbyArt { opacity: 0; transition: opacity .9s; } #lobbyArt.in { opacity: 1; }
+.inkFrame.side { padding: 17px; } .inkFrame.side .art { width: clamp(70px, 6.2vw, 124px); aspect-ratio: var(--ar, .75); }
+.inkFrame.side:nth-child(1) { margin-top: -15vh; } .inkFrame.side:nth-child(3) { margin-top: 9vh; }
+.inkFrame:hover { translate: 0 -3px; }
+.plaque { position: absolute; right: -2px; top: calc(100% + 14px); width: max-content; max-width: 300px; padding: 5px 10px 6px; border: 1.2px solid var(--ink); background: var(--paper); text-align: left; font-size: 14px; line-height: 1.2; } .plaque b { display: block; font-size: 16px; } .plaque span { color: var(--ink-dim); }
+#title .menu { position: relative; display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 11px; height: 100%; padding: 4vh 6.5vw 13vh 2.2vw; width: 100%; }
+#title h1, #title .tagline { position: static; } #title h1 { font-size: clamp(46px, 5.6vw, 88px); margin: 0; white-space: nowrap; } #title .tagline { font-size: clamp(16px, 1.35vw, 20px); margin: 0 0 2.6vh; }
+#title .menu button { height: auto; border: 2px solid var(--ink); border-image: none; border-radius: var(--wob); background: var(--paper); color: var(--ink); padding: 6px 16px; font-size: 18px; filter: none; text-align: left; transition: background .12s, translate .12s; }
+#title .menu button:hover:not(:disabled) { background: var(--soft); transform: none; translate: 3px 0; filter: none; }
+#title .menu #tResume, #title .menu #tMasters, #title .menu #tMuseum { padding: 11px 20px; font-size: 24px; font-weight: 700; line-height: 1.15; white-space: normal; }
+#title .menu .main { background: var(--ink); color: #fff; } #title .menu .main:hover { background: #3a3a3a; }
+#tMuseum::after { content: attr(data-sub); float: right; font-size: 17px; font-weight: 400; color: var(--ink-dim); margin-top: 4px; }
+#title .more { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 1.4vh; padding-top: 10px; border-top: 1.2px solid var(--ink); align-items: baseline; } #title .more .label { flex: 0 0 100%; text-align: left; }
+#title .menu .more button, #title .menu .foot button { border: 0; border-radius: 0; background: none; padding: 2px 0; font-size: 17px; font-weight: 400; border-bottom: 1.2px solid transparent; } #title .menu .more button:hover:not(:disabled), #title .menu .foot button:hover { background: none; border-bottom-color: var(--ink); translate: none; }
+#title .menu .more button:disabled { opacity: .35; }
+#title .foot { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; margin-top: 4px; } #title .foot select { margin: 0; font-size: 16px; } #title .ver { margin-left: auto; }
+@media (max-width: 1180px) { .inkFrame.side { display: none; } #title .menu { padding-right: 4vw; } #title .wall { padding-left: 6vw; padding-right: 2vw; } .inkFrame.big { --h: min(58vh, 44vw / var(--ar, .75)); } }
+@media (max-height: 760px) { #title .menu { gap: 8px; padding-bottom: 8vh; } #title .menu #tResume, #title .menu #tMasters, #title .menu #tMuseum { font-size: 21px; padding: 8px 18px; } }
+
+/* ---- lists: pictures on a wall */
+#mListScreen, #pzListScreen { background: #fdfdfb; padding: 40px 64px; } #mListScreen > *, #pzListScreen > * { position: relative; } #mListScreen > canvas[data-room] { position: fixed; inset: 0; }
+#mListScreen p, #pzListScreen p { color: var(--ink-dim); margin: 4px 0 26px; } #mStars, #pzStars { color: var(--ink); font-size: 20px; }
+#mListScreen header button, #pzHome2 { border: 2px solid var(--ink); border-radius: var(--wob); background: var(--paper); color: var(--ink); } #mListScreen header button:hover, #pzHome2:hover { background: var(--soft); } #mResume:not([hidden]) { background: var(--ink) !important; color: #fff !important; }
+#mList { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 34px 34px; padding-bottom: 30px; }
+.mcard, .mcard:nth-child(3n) { background: none; box-shadow: none; transform: none; padding: 0; gap: 2px; align-items: stretch; }
+.mcard .pic, .mcard .pic.ghost { aspect-ratio: 3 / 4; background: none; filter: none; opacity: 1; display: flex; align-items: flex-end; justify-content: flex-start; margin-bottom: 12px; }
+.mcard .art { position: relative; border: 2px solid var(--ink); padding: 11px; background: var(--paper); box-shadow: 5px 6px 0 rgba(22,22,22,.1); transition: translate .15s, box-shadow .15s; aspect-ratio: var(--ar); } .mcard .art.tall { height: 100%; } .mcard .art.wide { width: 100%; }
+.mcard .art::before { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(22,22,22,.7); } .mcard .art > * { position: absolute; inset: 11px; width: calc(100% - 22px); height: calc(100% - 22px); }
+.mcard .art i { background-repeat: no-repeat; opacity: 0; transition: opacity .35s; } .mcard:hover .art i { opacity: 1; }   /* the original, while pointed at */
+.mcard .art canvas { opacity: .8; } .mcard:hover { transform: none; } .mcard:hover .art, .mcard:focus-visible .art { translate: 0 -4px; box-shadow: 7px 10px 0 rgba(22,22,22,.14); }
+.mcard .nm { font-size: 17px; } .mcard .by { font-size: 14px; } .mcard .st { color: var(--ink-dim); font-size: 14px; } .mcard.done .st { color: var(--ink); font-weight: 700; }
+.mcard.going { outline: none; } .mcard.going .art { border-style: dashed; } .mcard.going .st { justify-self: start; align-self: flex-start; background: var(--ink); color: #fff; padding: 0 8px; }
+.lv, .lv:nth-child(odd) { box-shadow: none; border: 1.5px solid var(--ink); transform: none; } .lv .pic { background-color: #fff; } .lv .st { color: var(--ink); }
+
+/* ---- painting screens: white studio, tools in pen */
+#stage, #mLens, #canvas, #mOrig { box-shadow: none !important; } #mLens, #stage > #canvas { outline: 2px solid var(--ink); } #stage > .tape { display: none; }
+.h { border-bottom: 1.5px solid var(--ink); padding-bottom: 1px; }
+.cup, .tool, .mtools .tool { border: 1.6px solid transparent; border-radius: var(--wob); background: none; color: var(--ink); } .tool em { filter: grayscale(1); display: grid; place-items: center; }
+.cup:hover:not(:disabled), .tool:hover:not(:disabled) { background: var(--soft); } .cup.on, .tool.on, .cup.on:hover, .tool.on:hover { background: var(--ink) !important; color: #fff; border-color: var(--ink); }
+.mtools .tool { grid-template-columns: 18px 1fr; padding: 4px 2px 4px 5px; gap: 3px; font-size: 14px; } .mtools .ic { width: 18px; height: 18px; } .mtools[data-group="mask"] .tool { grid-column: 1 / -1; }
+.pan { width: 44px; height: 44px; border-radius: 50% !important; border: 1.6px solid var(--ink) !important; box-shadow: none; background: radial-gradient(circle at 40% 36%, color-mix(in srgb, var(--t) 45%, var(--c)), var(--c) 62%); } .pan.on { outline: 2.5px solid var(--ink); outline-offset: 3px; transform: none; } .pan:hover { transform: none; filter: brightness(1.08); }
+.pan.water { background: radial-gradient(circle at 36% 30%, #fff 0, #e4f0fb 60%, #bcd9f2 100%); } .pan[data-n]::after { box-shadow: none; border: 1.2px solid var(--ink); width: 18px; height: 18px; line-height: 15px; border-radius: 50%; right: -6px; bottom: -5px; }
+#mPalette { gap: 11px 14px; padding: 4px 0; }
+/* how much paint: across, more water; up, more pigment, in the colour picked */
+#mPad { width: 100%; height: 84px; border-radius: 0; border: 1.6px solid var(--ink); box-shadow: none; background: linear-gradient(to right, transparent, rgba(255,255,255,.62)), var(--pad, linear-gradient(to top, #fff, var(--c, #3a6ea5))); } #mPaintBox { align-self: stretch; }
+#mKnob, #padKnob { background: #fff; border: 2.5px solid var(--ink); box-shadow: 0 0 0 1.5px #fff; }
+#mRangeBox .rg i { background: none; border: 1.6px solid var(--ink); }
+.tilts button { background: var(--paper); border: 1.6px solid var(--ink); color: var(--ink); width: 40px; height: 40px; font-size: 20px; } .tilts button:hover { background: var(--ink); color: #fff; }
+#mZoom { background: var(--paper); border: 1.6px solid var(--ink); border-radius: 18px; } #mZoom button:hover:not(:disabled) { background: var(--soft); } #mZoom.on #zoomReset { color: var(--ink); font-weight: 700; }
+#mName { font-size: 25px; } .keys { font-size: 13px; }
+#mScore, #mScore.hangs { color: var(--ink); font-size: 16px; line-height: 1.25; font-weight: 700; } #mScore::after { content: ""; display: block; height: 12px; margin-top: 5px; border: 1.6px solid var(--ink); background: linear-gradient(#e8481e, #e8481e) calc(var(--hang, 60) * 1%) 0 / 2px 100% no-repeat, repeating-linear-gradient(115deg, #161616 0 1.6px, #8a8a86 1.6px 3.4px) 0 0 / calc(var(--p, 0) * 1%) 100% no-repeat, #fff; }
+#mScore.hangs::after { background: linear-gradient(#161616, #161616) 0 0 / calc(var(--p, 0) * 1%) 100% no-repeat, #fff; }
+#mLow, #mLow:disabled { background: none; border: 1.6px solid transparent; padding: 2px 0; color: var(--ink-dim); opacity: 1; font-size: 14px; } #mLow:not(:disabled) { background: #fff; color: #a8330f; border-color: #e8481e; padding: 3px 8px; font-weight: 700; } #mLow:not(:disabled):hover { background: #fde6da; } #mLow.on:not(:disabled) { background: #e8481e; color: #fff; }
+#mRegions { grid-template-columns: 1fr 1fr; gap: 5px; align-content: start; padding: 2px; }
+.reg { box-shadow: none; border: 1.2px solid #b9b9b5; background: #fff; grid-template-columns: 16px 28px 1fr; gap: 5px; padding: 3px 4px; } .reg .sw { width: 28px; height: 20px; border-width: 1.2px; border-radius: 0; } .reg small { font-size: 13px; white-space: nowrap; overflow: hidden; }
+.reg:hover, .reg.hot { outline: none; border-color: var(--ink); background: var(--soft); } .reg.sel { outline: 2.2px solid var(--ink); outline-offset: 0; } .reg.ok { background: #fff; border-color: var(--ink); } .reg.ok b { color: var(--ink); } .reg.low { background: #fff; box-shadow: inset 4px 0 0 #e8481e; padding-left: 8px; }
+#mHint, #mHint:not(.on) { background: #fff; box-shadow: none; border: 1.2px solid var(--ink); } #mHint .use:hover:not(.on) { background: var(--soft); }
+.goal { box-shadow: none; border: 1.2px solid var(--ink); } .goal.ok { background: var(--soft); } .goal.ok b { color: var(--ink); } #pzTip { background: #fff; border: 1.2px solid var(--ink); box-shadow: none; transform: none; }
+.tags button, #right .tags button { height: auto; min-height: 34px; border: 1.6px solid var(--ink); border-image: none; border-radius: var(--wob); background: var(--paper); color: var(--ink); filter: none; padding: 4px 12px; font-size: 16px; text-align: center; font-weight: 400; }
+.tags button:hover:not(:disabled) { background: var(--soft); filter: none; transform: none; } .tags button:active, .tags button.on { background: var(--ink); color: #fff; filter: none; transform: none; }
+#right .tags button.sign { background: var(--ink); color: #fff; font-weight: 700; font-size: 19px; min-height: 42px; filter: none; } #right .tags button.sign:hover:not(:disabled) { background: #444; } .tags button:disabled { opacity: .4; }
+/* 명화 퍼즐: title, sync, parts, then the buttons in pairs */
+body:has(#mSheet) #mScore { order: -1; } body:has(#mSheet) #mName { order: -3; } body:has(#mSheet) #mBy { order: -2; }
+body:has(#mSheet) #right .tags { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } #mFinish { grid-column: 1 / -1; } body:has(#mSheet) #right .tags button:not(.sign) { white-space: normal; line-height: 1.05; padding: 4px 6px; font-size: 15px; }
+#mRestart, #mList2, #mMuseum2, #mHome { border-color: #b9b9b5 !important; }
+@media (min-width: 1280px) { body:has(#mSheet) { --side: 232px; } body:has(#mSheet) #left, body:has(#mSheet) #right { padding: 18px 16px 14px; } }
+@media (min-width: 1280px) and (min-height: 860px) { .mtools .tool { font-size: 16px; padding: 5px 3px 5px 7px; grid-template-columns: 21px 1fr; gap: 5px; } .mtools .ic { width: 21px; height: 21px; } html[lang="ja"] .mtools .tool span { font-size: 14px; } #left { gap: 11px !important; } #left .h { font-size: 18px; } }
+/* result */
+#mWin.framed #winMine { box-shadow: 0 0 0 9px #fdfdfb, 0 0 0 11px #161616, 0 0 0 17px #fdfdfb, 0 0 0 18.5px #161616, 12px 14px 0 18px rgba(22,22,22,.12); transform: scale(.9); } #winMine, #winCompare { box-shadow: 0 0 0 1.5px #161616; } #mWin .cmp { padding: 10px 0; gap: 30px; }
+#mWin #winStars, #pzWin #winStars { color: var(--ink); } #winBest { color: #fff; transform: none; }
+
+/* ---- free painting: the desk's props as outlines */
+#gamePalette { background: #fff; border: 3px solid var(--ink); border-radius: 26px; } .tinWrap, #pad, #gallery { filter: none; }
+.swatch.on { box-shadow: inset 0 0 12px rgba(0,0,0,.5), inset 0 2px 3px rgba(0,0,0,.25); transform: translate(-50%, -50%) scale(1.32); } .swatch.water.on { box-shadow: 0 0 0 2px var(--ink); }
+#pad { background: #fff; border: 1.6px solid var(--ink); } #pad::before { inset: 0; border-radius: 0; background: linear-gradient(to right, rgba(120,170,220,0), rgba(120,170,220,.5)), linear-gradient(to top, rgba(22,22,22,0), rgba(22,22,22,.55)); }
+button[data-size] i { background: #fff; border: 1.6px solid var(--ink); box-shadow: none; opacity: 1; } button[data-size].on i { background: var(--ink); outline-width: 1.6px; }
+.presets button:hover { border-bottom-color: var(--ink); } #mute, #soundCfg { filter: grayscale(1); } #status .warn { color: #a8330f; }
+#gallery { height: 92px; background: #fff; border: 1.6px solid var(--ink); box-shadow: 4px 4px 0 #fff, 4px 4px 0 1.5px var(--ink), 8px 8px 0 #fff, 8px 8px 0 1.5px var(--ink); align-items: center; width: 104px; margin: 0 8px 10px 0; } #gallery:hover { background: var(--soft); transform: none; }
+
+/* the parts list scrolls in the game window: a thin pen-line bar, so "100%" still fits beside it */
+#mRegions, aside { scrollbar-width: thin; scrollbar-color: #161616 transparent; }
+#mRegions { scrollbar-gutter: stable; }
+#mRegions .reg { padding-left: 4px; padding-right: 2px; gap: 3px; min-width: 0; }
+@media (max-width: 1399px) { #mRegions { padding: 2px 1px; gap: 4px; } #mRegions .reg { grid-template-columns: 18px 17px 1fr; gap: 2px; padding: 3px 1px 3px 3px; } #mRegions .reg .sw { width: 18px; } #mRegions .reg small { font-size: 11px; letter-spacing: -.3px; } }
+
+/* room for the longest button name (ja "自分の絵を読み込む") */
+.tags button { padding-left: 5px !important; padding-right: 5px !important; }
+#mHint .hint.tip { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #b9b9b5; color: var(--ink); }
+/* 12-19 난이도: a small pen tag on each card, filled dots for how hard */
+.mcard .lv { display: inline-block; white-space: nowrap; align-self: flex-start; justify-self: start; width: max-content; margin-top: 4px; padding: 1px 7px 0; border: 1.2px solid var(--ink); font-size: 12.5px; line-height: 1.5; letter-spacing: .5px; }
+.mcard .lv::before { margin-right: 5px; letter-spacing: 1px; }
+.mcard .lv1::before { content: '●○○'; } .mcard .lv2::before { content: '●●○'; } .mcard .lv3::before { content: '●●●'; }
+.mcard .lv3 { background: var(--ink); color: #fff; }
+/* 12-19: with a next painting to go to, that is the main button; the museum one steps back */
+#winNext:not([hidden]) ~ #winMuseum:not([hidden]) { background: #fff !important; color: var(--ink); }
+#winNext:not([hidden]) ~ #winMuseum:not([hidden]):hover { background: var(--soft) !important; }
+#mWin .hint.parts { margin: 2px 0 0; font-size: 15px; color: var(--ink); }

@@ -1,0 +1,222 @@
+<!doctype html>
+<html data-web lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수채화 — 물감 한 방울</title>
+<link rel="stylesheet" href="./game.css">
+<!-- The sim's own panel markup (hidden): src/main.js looks these elements up by id. -->
+<style>
+  aside .row { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+  .knob { display: grid; grid-template-columns: 1fr 80px 78px; gap: 6px; align-items: center; margin: 3px 0; }
+  .studio { display: grid; grid-template-columns: 92px 1fr; gap: 6px; align-items: center; margin: 0 0 4px; }
+  .pan { aspect-ratio: 1; border-radius: 5px; border: 2px solid transparent; padding: 0; }
+</style>
+<link rel="stylesheet" href="./ink.css">
+<script src="./config.js"></script>
+</head>
+<body>
+<div id="loading"><div class="card"><div class="spinner"></div><div id="loadingText" data-i18n="loading.preparing">종이를 준비하는 중…</div></div></div>
+<div id="fatal"><div class="card"><h2 data-i18n="fatal.title">이 PC에서는 실행할 수 없습니다</h2><p id="fatalMsg"></p><p class="hint" data-i18n="fatal.hint">그래픽 드라이버를 최신으로 업데이트하고 다시 실행해 보세요. Windows 10 64비트 이상과 DirectX 12를 지원하는 GPU가 필요합니다.</p></div></div>
+
+<!-- title screen (12-17): the entrance of an exhibition, drawn in pen (ink.js, lobby.js); only the paintings have colour -->
+<canvas data-room="studio"></canvas>
+<div id="title"><canvas data-room="gallery"></canvas>
+  <div class="wall">
+    <button type="button" class="inkFrame side"><span class="art"></span></button>
+    <button type="button" class="inkFrame big" id="lobbyBig"><span class="art"><canvas id="lobbyArt"></canvas></span><span class="plaque"><b id="lobbyName"></b><span id="lobbyBy"></span></span></button>
+    <button type="button" class="inkFrame side"><span class="art"></span></button>
+  </div>
+  <div class="menu">
+    <h1 data-i18n="app.name">물감 한 방울</h1>
+    <p class="tagline" data-i18n="title.tagline">붓은 없습니다. 한 방울이면 종이가 그립니다.</p>
+    <button type="button" id="tResume" class="main" hidden></button>
+    <button type="button" id="tMasters" class="main" data-i18n="title.masters">명화 퍼즐</button>
+    <button type="button" id="tMuseum" data-i18n="title.museum">내 미술관</button>
+    <div class="more"><span class="label" data-i18n="lobby.more"></span>
+      <button type="button" id="tStart" data-i18n="title.start">새 종이로 시작</button>
+      <button type="button" id="tContinue" data-i18n="title.continue" disabled>이어 그리기</button>
+      <button type="button" id="tGallery" data-i18n="title.gallery">갤러리</button>
+      <button type="button" id="tGuide" data-i18n="title.guide">처음 안내</button>
+      <button type="button" id="tPuzzle" data-i18n="title.puzzle">퍼즐</button>
+    </div>
+    <div class="foot">
+      <select id="tLang" title="언어 / Language" data-i18n-title="lang.title"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">简体中文</option><option value="zh-TW">繁體中文</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português (Brasil)</option><option value="ru">Русский</option></select>
+      <button type="button" id="info" data-i18n="btn.info" title="버전·오픈소스 고지·개인정보" data-i18n-title="btn.info.title">정보</button>
+      <button type="button" id="tQuit" data-i18n="title.quit">나가기</button>
+      <span class="ver" id="tVersion"></span>
+    </div>
+  </div>
+</div>
+
+<!-- left of the sheet: what goes on the paper (paint tin, mixing dish, drop size) -->
+<div id="left">
+  <div class="group tin">
+    <div class="tinWrap"><div id="gamePalette"></div></div>
+    <span class="label" data-i18n="palette.label">색 · 마지막은 물만 (W)</span>
+  </div>
+  <div class="group mix">
+    <div id="pad"><div id="padKnob"></div></div>
+    <span class="label" data-i18n="pad.label">가로: 물 → 많게 · 세로: 색소 ↑ 진하게</span>
+    <div class="presets">
+      <button data-preset="0.9,0.25" data-i18n="preset.thin">묽게</button>
+      <button data-preset="0.6,0.5" data-i18n="preset.normal">보통</button>
+      <button data-preset="0.35,0.85" data-i18n="preset.thick">진하게</button>
+    </div>
+  </div>
+  <div class="group drops">
+    <span class="label" data-i18n="drop.label">방울</span>
+    <div class="row">
+      <button data-size="small"><i></i><span data-i18n="drop.small">소</span></button><button data-size="medium" class="on"><i></i><span data-i18n="drop.medium">중</span></button><button data-size="large"><i></i><span data-i18n="drop.large">대</span></button>
+    </div>
+  </div>
+</div>
+
+<main><div id="stage"><canvas id="canvas"></canvas><canvas id="overlay"></canvas><canvas id="lineart"></canvas><canvas id="sign"></canvas><div id="hints"></div><div id="gameInput"><div id="holdRing"></div></div><i class="tape tl"></i><i class="tape tr"></i></div></main>
+<div id="coach"><div class="bubble"><span id="coachStep" class="step"></span><span id="coachText"></span><span class="acts"><button type="button" id="coachNext" data-i18n="coach.skip">건너뛰기</button><button type="button" id="coachSkip" title="안내 끝내기" data-i18n-title="coach.close">×</button></span></div></div>
+
+<!-- right of the sheet: the sheet itself (line art, paper, size), actions, the gallery, language -->
+<div id="right">
+  <div class="menu">
+    <select id="lineSel" title="선화 (안내선일 뿐, 물감은 선을 넘어 번집니다)" data-i18n-title="line.title"><option value="" data-i18n="line.none">선화 없음</option></select>
+    <select id="paper" title="종이" data-i18n-title="paper.title"></select>
+    <select id="tierSel" title="종이 크기(성능)" data-i18n-title="tier.title"><option value="auto" data-i18n="tier.auto">크기: 자동</option><option value="low" data-i18n="tier.low">작게 512×384</option><option value="mid" data-i18n="tier.mid">보통 768×576</option><option value="high" data-i18n="tier.high">크게 1024×768</option></select>
+    <div id="status"></div>
+  </div>
+  <div class="group tags">
+    <button id="home" title="처음 화면" data-i18n="btn.home" data-i18n-title="btn.home">처음 화면</button>
+    <button id="newPaper" title="새 종이" data-i18n="btn.newPaper" data-i18n-title="btn.newPaper">새 종이</button>
+    <button id="wetPaper" title="종이 전체를 적신다" data-i18n="btn.wetPaper" data-i18n-title="btn.wetPaper.title">종이 적시기</button>
+    <button id="dryer" class="hold" title="누르고 있는 동안 말림 (D)" data-i18n="btn.dryer" data-i18n-title="btn.dryer.title">헤어드라이어</button>
+    <button id="undo" title="마지막 투하 취소 (Ctrl+Z)" data-i18n="btn.undo" data-i18n-title="btn.undo.title">되돌리기</button>
+    <button id="clear" title="종이 비우기" data-i18n="btn.clear" data-i18n-title="btn.clear.title">비우기</button>
+    <button id="save" title="이 작품을 갤러리에 저장 (Ctrl+S)" data-i18n="btn.save" data-i18n-title="btn.save.title">저장</button>
+    <button id="export" title="PNG로 내보내기" data-i18n="btn.export" data-i18n-title="btn.export.title">내보내기</button>
+    <button id="importBtn" title="내 그림 가져오기" data-i18n="btn.import" data-i18n-title="btn.import">내 그림 가져오기</button>
+    <button id="signBtn" class="sign" title="서명하고 완성" data-i18n="btn.sign" data-i18n-title="btn.sign">완성 · 서명</button>
+  </div>
+  <div class="group works">
+    <button id="gallery" title="저장한 작품" data-i18n-title="btn.gallery.title"><span data-i18n="btn.gallery">갤러리</span></button>
+    <div class="sound"><span class="label" data-i18n="sound.label">소리</span><input type="range" id="vol" min="0" max="1" step="0.05" value="0.7" title="음량" data-i18n-title="sound.label"><button type="button" id="mute" title="소리 끄기">🔊</button><button type="button" id="soundCfg" title="소리별 음량" data-i18n-title="sound.settings">🎚</button></div>
+    <select id="langSel" title="언어 / Language" data-i18n-title="lang.title"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">简体中文</option><option value="zh-TW">繁體中文</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português (Brasil)</option><option value="ru">Русский</option></select>
+  </div>
+</div>
+
+<dialog id="importDlg">
+  <form method="dialog" class="import dlgBody">
+    <h2 data-i18n="import.title">내 그림 가져오기</h2>
+    <p class="hint" data-i18n="import.intro">원하는 그림의 검은 선화 이미지(PNG/JPG)를 올리면 도화지 위에 올라갑니다. 선화는 안내선일 뿐이라 물감은 선을 넘어 번집니다. 이미지는 이 PC 밖으로 나가지 않습니다. 가져온 그림의 저작권·초상권 책임은 사용자에게 있습니다.</p>
+    <ol class="steps">
+      <li><span data-i18n="import.step1">"프롬프트 복사"를 누른다.</span> <button type="button" id="importPrompt" data-i18n="import.prompt">프롬프트 복사</button></li>
+      <li><span data-i18n="import.step2">AI 이미지 생성기에 붙여 넣고 [주제]만 바꾼다.</span> <span class="links"><span data-i18n="import.open">열기:</span> <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> · <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a> · <a href="https://www.bing.com/images/create" target="_blank" rel="noopener">Bing</a></span></li>
+      <li><span data-i18n="import.step3">결과 이미지를 복사한 뒤 이 창에서 Ctrl+V, 또는 파일로 연다.</span> <input type="file" id="importFile" accept="image/png,image/jpeg"></li>
+      <li><span data-i18n="import.step4">미리보기에서 선 감도를 맞추고 "이 선화 쓰기"를 누른다.</span></li>
+    </ol>
+    <canvas id="importPreview" width="480" height="360"></canvas>
+    <label class="hint" data-i18n-text="import.sens">선 감도 <input type="range" id="importSens" min="0" max="1" step="0.02" value="0.5"> <span id="importSensVal">0.50</span></label>
+    <label class="hint" data-i18n-text="import.thick"><input type="checkbox" id="importThick"> 선 굵게 (가는 선을 최소 굵기로)</label>
+    <div class="row" style="justify-content:flex-end"><button type="button" id="importCancel" data-i18n="import.cancel">취소</button><button type="button" id="importApply" disabled data-i18n="import.apply">이 선화 쓰기</button></div>
+  </form>
+</dialog>
+
+<dialog id="soundDlg">
+  <form method="dialog" class="dlgBody">
+    <h2 data-i18n="sound.settings">소리별 음량</h2>
+    <p class="hint" data-i18n="sound.settingsHint">소리마다 크기를 정합니다. 슬라이더를 놓으면 그 소리를 들려줍니다. 전체 음량은 오른쪽 아래 슬라이더입니다.</p>
+    <div id="mixList"></div>
+    <div class="row" style="justify-content:space-between"><button type="button" id="mixReset" data-i18n="sound.reset">기본값으로</button><button type="button" id="soundClose" data-i18n="sound.close">닫기</button></div>
+  </form>
+</dialog>
+<dialog id="signDlg">
+  <form method="dialog" class="dlgBody">
+    <h2 data-i18n="sign.title">서명</h2>
+    <p class="hint" data-i18n="sign.hint">마우스로 서명을 그리세요. 작품 오른쪽 아래에 들어가고, 다음 작품에도 그대로 쓰입니다.</p>
+    <canvas id="signPad" width="560" height="180"></canvas>
+    <div class="row"><input type="text" id="signName" maxlength="24" placeholder="또는 이름을 적고" data-i18n-placeholder="sign.placeholder"><button type="button" id="signType" data-i18n="sign.type">이름으로 쓰기</button><button type="button" id="signClear" data-i18n="sign.clear">지우기</button></div>
+    <div class="row" style="justify-content:flex-end"><button type="button" id="signCancel" data-i18n="sign.cancel">취소</button><button type="button" id="signApply" class="primary" data-i18n="sign.apply">서명하고 완성</button></div>
+  </form>
+</dialog>
+<div id="toast"></div>
+<dialog id="infoDlg">
+  <form method="dialog" class="dlgBody">
+    <h2><span data-i18n="info.title">정보</span> <span id="infoVersion" class="hint"></span></h2>
+    <p class="hint" data-i18n="info.privacy">개인정보: 작품·설정·로그는 모두 이 PC에만 저장되며 서버로 보내지 않습니다.</p>
+    <div class="row"><button type="button" id="infoLicenses" data-i18n="info.licenses">오픈소스 고지</button><button type="button" id="infoPrivacy" data-i18n="info.policy">개인정보 처리방침</button></div>
+    <pre id="infoText"></pre>
+    <div class="row" style="justify-content:flex-end"><button type="button" id="infoClose" data-i18n="info.close">닫기</button></div>
+  </form>
+</dialog>
+<dialog id="galleryDlg">
+  <form method="dialog" class="dlgBody">
+    <div class="row" style="align-items:center; justify-content:space-between"><div class="tabs"><button type="button" class="tab on" id="tabWorks" data-i18n="gallery.tabWorks">작품</button><button type="button" class="tab" id="tabBook" data-i18n="gallery.tabBook">도감</button></div><span id="galleryCount" class="hint"></span></div>
+    <p class="hint" data-i18n="gallery.intro">작품은 이 PC에만 저장됩니다. 열면 저장했을 때 그대로(젖은 상태까지) 돌아옵니다.</p>
+    <div id="worksPane"><div id="galleryGrid"></div></div>
+    <div id="bookPane" hidden>
+      <p class="hint" data-i18n="book.intro">서명한 작품이 선화마다 한 장씩 꽂힙니다. 보상은 없습니다. 그저 기록입니다. 칸을 누르면 그 선화로 새 종이를 꺼냅니다.</p>
+      <div class="bookBody">
+        <div id="bookGrid"></div>
+        <div class="tryBox"><h3 data-i18n="try.title">해 보기</h3><p class="hint" data-i18n="try.intro">해도 되고 안 해도 됩니다. 어쩌다 그렇게 그린 날 표시가 됩니다.</p><ol id="tryList"></ol></div>
+      </div>
+    </div>
+    <div class="row" style="justify-content:flex-end"><button type="button" id="galleryClose" data-i18n="gallery.close">닫기</button></div>
+  </form>
+</dialog>
+<dialog id="exportDlg">
+  <form method="dialog" class="dlgBody">
+    <h2 data-i18n="export.title">내보내기</h2>
+    <p class="hint" data-i18n="export.intro">PNG 2048×1536. 종이는 화면 해상도로 부드럽게 키우고 선화는 원본 해상도로 얹습니다.</p>
+    <label class="hint" data-i18n-text="export.withLineArt"><input type="checkbox" id="exportLineArt" checked> 선화 포함</label>
+    <div class="row"><button type="button" id="exportPNG" data-i18n="export.png">PNG 저장</button><button type="button" id="exportCopy" data-i18n="export.copy">클립보드 복사</button><button type="button" id="exportGIF" data-i18n="export.gif">번지는 과정 GIF</button><span id="exportMsg" class="hint"></span></div>
+    <div class="row" style="justify-content:flex-end"><button type="button" id="exportClose" data-i18n="export.close">닫기</button></div>
+  </form>
+</dialog>
+
+<aside>
+  <h1>Wet Edge <span id="fps"></span> <span id="stageAt"></span></h1>
+  <div id="error"></div>
+  <div class="row" id="tools"></div>
+  <div id="washRow" hidden>
+    <div class="row" style="align-items:center">
+      <select id="washKind"><option value="flat">Flat wash</option><option value="graded">Graded wash</option><option value="variegated">Variegated</option><option value="around">Around what's painted</option></select>
+      <select id="washArea" style="flex:0 0 auto"><option value="lasso">Lasso</option><option value="rect">Rectangle</option><option value="shape">Click inside a shape</option><option value="scrub">Scrub over</option><option value="sheet">Whole sheet</option><option value="soften">Soften an edge</option></select>
+      <select id="washWith" style="flex:0 0 auto"><option value="paint">Paint</option><option value="water">Clean water</option><option value="dampen">Dampen only</option></select>
+    </div>
+    <div class="row" id="washVarRow" hidden><select id="washInto"><option value="">into…</option></select>
+      <select id="washDir" style="flex:0 0 auto"><option value="down">down</option><option value="across">across</option><option value="patches">in patches</option></select></div>
+    <label class="studio" id="washScrubRow" hidden><span>Scrub width</span><input id="washScrub" type="range" min="8" max="150" step="1" value="40"></label>
+    <label class="studio" id="washFadeRow"><span>Fades to</span><input id="washFade" type="range" min="0" max="2" step="0.01" value="0.2"></label>
+    <label class="hint" id="washPaperRow">paper <select id="washPaper" style="flex:0 0 auto"><option value="moist">moist (satin)</option><option value="wet">wet (shiny)</option></select></label>
+    <label class="hint" id="washMistRow"><input id="washMist" type="checkbox" checked> dampen the paper first</label>
+    <label class="hint" id="washAroundRow"><input id="washAround" type="checkbox"> go around what's painted</label>
+    <p class="hint doc" id="washHint"></p>
+  </div>
+  <div class="row" id="magnetRow" hidden><select id="magnetShape" style="flex:0 0 auto"></select></div>
+  <div id="palette"></div>
+  <div class="row" style="align-items:center; margin-bottom:4px">
+    <button id="mixToggle">Mix</button>
+    <button id="editPigment">Edit pigment</button>
+  </div>
+  <div id="pigEditor" hidden></div>
+  <div id="wells"></div>
+  <div id="wellMsg" class="hint"></div>
+  <div id="brushLabel" class="hint"></div>
+  <div class="row" style="align-items:center; margin-bottom:4px"><select id="brushType"></select></div>
+  <div id="studio"></div>
+  <div id="loadWrap"><div id="loadBar"></div></div>
+  <div id="pigWrap"><div id="pigBar"></div></div>
+  <div class="row"><select id="paperType"></select><select id="tone" style="flex:0 0 auto"></select></div>
+  <div class="row" id="sheetActions"></div>
+  <div class="row" id="historyActions"></div>
+  <details id="fileMenu"><summary>File</summary><div class="row" id="fileActions"></div></details>
+  <details id="brushDetails"><summary>Build: brush</summary><div id="brushKnobs"></div></details>
+  <details id="paperDetails"><summary>Build: paper</summary><div id="paperKnobs"></div></details>
+  <input id="openInput" type="file" accept=".wcpaint" hidden>
+  <p class="hint" id="keys"></p>
+  <label class="hint labToggle"><input type="checkbox" id="labToggle"> Show the lab</label>
+  <div id="lab" hidden><p class="hint doc"><button id="reset">Reset knobs</button></p><div id="knobs"></div></div>
+</aside>
+<script type="module" src="../src/main.js"></script>
+<script type="module" src="./game.js"></script>
+<script type="module" src="./lobby.js"></script>
+</body>
+</html>

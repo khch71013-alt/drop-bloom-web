@@ -1,0 +1,111 @@
+/* 명화 퍼즐, on the desk of game.css + the puzzle screen's pieces (puzzle.css). */
+#mOver { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+#mOrig { position: absolute; inset: 0; background: center / 100% 100% no-repeat; opacity: 0; pointer-events: none; transition: opacity .2s; box-shadow: 0 14px 34px rgba(40,20,5,.5); }
+#mOrig.on { opacity: 1; }
+#mPalette { display: grid; grid-template-columns: repeat(3, 44px); gap: 8px; justify-content: center; }
+.pan { width: 44px; height: 44px; border-radius: 50%; border: 3px solid transparent; padding: 0; cursor: pointer;
+  background: radial-gradient(circle at 38% 32%, color-mix(in srgb, var(--t) 50%, var(--c)), var(--c) 55%, color-mix(in srgb, var(--c) 70%, black)); box-shadow: inset 0 0 0 2px rgba(255,255,255,.45), 0 2px 5px rgba(40,20,5,.45); transition: transform .1s; }
+.pan:hover { transform: scale(1.07); } .pan.on { border-color: var(--accent); transform: scale(1.1); }
+.pan.water { background: radial-gradient(circle at 35% 30%, #fff 0, #d5e9ff 45%, #8fbef0 100%); }
+#mPad { position: relative; width: 120px; height: 84px; border-radius: 10px; cursor: crosshair; touch-action: none; box-shadow: inset 0 0 0 2px rgba(255,246,227,.5);
+  background: linear-gradient(to right, rgba(140,190,240,.08), rgba(90,150,215,.6)), linear-gradient(to top, rgba(255,246,227,.15), rgba(60,40,20,.6)); }
+#mKnob { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--accent-ink); transform: translate(-50%, -50%); pointer-events: none; }
+.mtools { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; align-self: stretch; }
+.mtools .tool { grid-template-columns: 18px 1fr; padding: 3px 4px; font-size: 14px; gap: 3px; }
+.mtools .tool span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; word-break: keep-all; }
+.mtools .tool em { font-size: 15px; }
+.keys { color: var(--chalk-dim); font-size: 13px; line-height: 1.3; margin: 0; text-shadow: 0 1px 2px rgba(40,20,5,.6); }
+#mName { font-size: 22px; color: var(--chalk); font-weight: 700; line-height: 1.1; align-self: stretch; text-shadow: 0 1px 2px rgba(40,20,5,.6); }
+#mBy { color: var(--chalk-dim); align-self: stretch; font-size: 15px; text-shadow: 0 1px 2px rgba(40,20,5,.6); }
+#mRegions { display: grid; grid-template-columns: 1fr; max-height: 38vh; overflow: auto; gap: 5px; align-self: stretch; }
+.reg { display: grid; grid-template-columns: 18px 40px 1fr; gap: 5px; align-items: center; background: var(--paper); color: var(--ink); padding: 4px 6px; box-shadow: 0 2px 5px rgba(40,20,5,.35); cursor: default; }
+.reg.ok { background: #eef6df; } .reg.ok b { color: #4c7a1e; } .reg.hot { outline: 2px solid var(--accent); }
+.reg .sw { width: 30px; height: 24px; border: 1.5px solid var(--ink); border-radius: 4px; background: linear-gradient(to right, var(--target) 0 50%, var(--now) 50% 100%), #fff; }
+.reg small { font-size: 12px; color: var(--ink-dim); line-height: 1.05; }
+#mScore { align-self: stretch; word-break: keep-all; color: #ffe08a; font-size: 16px; text-shadow: 0 1px 2px rgba(40,20,5,.7); min-height: 20px; }
+#right .tags button.sign { background: none; }
+/* the list of paintings */
+#mListScreen { position: fixed; inset: 0; z-index: 7; display: none; flex-direction: column; padding: 26px 48px; background: #a9825a url(../ui/wood.webp) center / cover no-repeat; overflow: auto; }
+body.listing #mListScreen { display: flex; }
+#mListScreen header { display: flex; align-items: center; gap: 18px; } #mListScreen h1 { margin: 0; font-size: 44px; color: var(--chalk); text-shadow: 0 2px 4px rgba(40,20,5,.6); }
+#mListScreen p { margin: 4px 0 12px; max-width: 820px; color: var(--chalk); font-size: 18px; text-shadow: 0 1px 2px rgba(40,20,5,.7); }
+#mStars { font-size: 24px; color: #ffe08a; text-shadow: 0 1px 2px rgba(40,20,5,.7); }
+#mListScreen header button { border: 0; border-radius: 10px; padding: 6px 16px; background: rgba(74,46,20,.55); color: var(--chalk); font-size: 18px; } #mListScreen header button:hover { background: var(--accent-ink); }
+#mMuseum { margin-left: auto; }
+#mList { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px; }
+.mcard { border: 0; padding: 8px 8px 7px; background: var(--paper); color: var(--ink); display: flex; flex-direction: column; gap: 3px; text-align: left; box-shadow: 0 6px 14px rgba(40,20,5,.45); transition: transform .12s; }
+.mcard:nth-child(3n) { transform: rotate(-.7deg); } .mcard:hover { transform: translateY(-3px); }
+.mcard .pic { aspect-ratio: 3 / 4; background: #f3ecd2 center / cover no-repeat; }
+.mcard .pic.ghost { filter: grayscale(1) contrast(.5) brightness(1.35); opacity: .55; }
+.mcard .nm { font-weight: 700; font-size: 16px; line-height: 1.1; } .mcard .by { font-size: 13px; color: var(--ink-dim); line-height: 1.1; } .mcard .st { color: var(--accent-ink); font-size: 15px; }
+/* result */
+#mWin { width: min(620px, 94vw); text-align: center; } #mWin .row { justify-content: center; }
+#mWin .cmp { display: flex; gap: 16px; justify-content: center; } #mWin figure { margin: 0; } #mWin figcaption { font-size: 15px; color: var(--ink-dim); }
+#winMine, #winCompare { width: 230px; height: 290px; background: #fff center / contain no-repeat; box-shadow: 0 4px 10px rgba(40,20,5,.3); }
+#winMuseum { background: var(--accent); }
+body.busy #mOver, body.busy #left, body.busy #right { pointer-events: none; }
+/* 칸별 배합 힌트 */
+.reg { cursor: pointer; } .reg.sel { outline: 3px solid var(--accent); outline-offset: -1px; }
+.pan { position: relative; } .pan[data-n]::after { content: attr(data-n); position: absolute; right: -4px; bottom: -4px; min-width: 16px; height: 16px; border-radius: 8px; background: var(--paper); color: var(--ink); font: 700 12px/16px var(--hand); text-align: center; box-shadow: 0 1px 2px rgba(40,20,5,.5); }
+#mHint { align-self: stretch; background: var(--paper); color: var(--ink); padding: 6px 9px 8px; box-shadow: 0 2px 6px rgba(40,20,5,.35); display: flex; flex-direction: column; gap: 4px; }
+#mHint:not(.on) { background: rgba(251,250,245,.75); }
+#mHint .hint { margin: 0; font-size: 13px; color: var(--ink-dim); line-height: 1.3; }
+#mHint .hh { font-weight: 700; font-size: 16px; }
+#mHint .mix { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 16px; }
+#mHint .chip { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; font: 700 13px var(--hand); text-shadow: 0 1px 2px rgba(0,0,0,.8);
+  background: radial-gradient(circle at 38% 32%, color-mix(in srgb, var(--t) 50%, var(--c)), var(--c) 60%); box-shadow: inset 0 0 0 2px rgba(255,255,255,.5); }
+#mHint .plus { color: var(--ink-dim); }
+#mHint .pv { display: grid; grid-template-columns: 24px auto 24px auto; gap: 4px 6px; align-items: center; } #mHint .pv i { width: 24px; height: 18px; border: 1.5px solid var(--ink); border-radius: 3px; }
+#mHint .pv small { font-size: 12px; color: var(--ink-dim); }
+#mHint .use { border: 2px solid var(--ink); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; background: #fff; padding: 2px 10px; font-size: 15px; }
+#mHint .use:hover { background: #fdf3d8; } #mHint .use.on { background: var(--accent); }
+#mWin #winStars { font-size: 52px; color: var(--accent-ink); letter-spacing: 0; font-weight: 700; }
+/* 칠하던 그림 이어 하기 */
+#mResume { background: var(--accent) !important; color: var(--ink) !important; }
+.mcard.going { outline: 3px dashed var(--accent); outline-offset: 2px; } .mcard.going .st { color: var(--accent-ink); font-weight: 700; }
+/* 완성 연출 */
+#mReveal { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; display: none; z-index: 3; }
+#mReveal.on { display: block; }
+#mWin { overflow: hidden; } #mWin > form { position: relative; z-index: 1; }
+#mWin .blooms { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; z-index: 0; }
+#mWin .blooms i { position: absolute; border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%; filter: blur(3px); opacity: 0; transform: scale(.2); }
+#mWin[open] .blooms i { animation: bloom 3.2s cubic-bezier(.2,.7,.2,1) forwards; }
+#mWin .blooms i:nth-child(1) { left: -6%; top: -8%; width: 40%; height: 38%; background: radial-gradient(circle, rgba(246,224,42,.55), rgba(242,165,28,0) 70%); animation-delay: .1s; }
+#mWin .blooms i:nth-child(2) { right: -8%; top: 4%; width: 38%; height: 40%; background: radial-gradient(circle, rgba(61,88,201,.45), rgba(31,111,194,0) 70%); animation-delay: .5s; }
+#mWin .blooms i:nth-child(3) { left: 8%; bottom: -10%; width: 36%; height: 36%; background: radial-gradient(circle, rgba(217,64,122,.4), rgba(232,67,44,0) 70%); animation-delay: .9s; }
+#mWin .blooms i:nth-child(4) { right: 2%; bottom: -6%; width: 34%; height: 34%; background: radial-gradient(circle, rgba(43,154,160,.4), rgba(30,138,90,0) 70%); animation-delay: 1.2s; }
+@keyframes bloom { to { opacity: 1; transform: scale(1); } }
+#winBest { display: inline-block; margin: 2px auto 0; padding: 2px 12px; background: var(--accent); color: var(--ink); font-weight: 700; font-size: 16px; transform: rotate(-2deg); }
+#winMine { transition: box-shadow .6s, transform .6s; }
+#mWin.framed #winMine { box-shadow: 0 0 0 10px #f7f3ea, 0 0 0 20px #8a6a3c, 0 10px 24px rgba(40,20,5,.45); transform: scale(.94); }
+
+/* 12-11: the live sync turns green once it is over the museum's line */
+#mScore.hangs { color: #b8f0a0; }
+/* 12-11: katakana tool names (ストロー, アルコール) run wide */
+html[lang="ja"] .mtools .tool span { font-size: 12px; }
+
+/* 12-17: tools in three groups (paint, effects, masking); the range; zoom; the parts with a low sync */
+#left { gap: 8px; } #left .h { font-size: 16px; }
+#mPaintBox { display: flex; flex-direction: column; align-items: center; gap: 8px; transition: opacity .15s; }
+#mPaintBox.off, #mRangeBox.off { opacity: .45; }
+#mRangeBox { align-self: stretch; display: grid; grid-template-columns: 1fr auto; gap: 1px 6px; color: var(--chalk); font-size: 15px; text-shadow: 0 1px 2px rgba(40,20,5,.6); transition: opacity .15s; }
+#mRangeBox .rg { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; }
+#mRangeBox .rg i { flex: none; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #cfe6ff, #4f8fc9); } #mRangeBox .rg .s { width: 8px; height: 8px; } #mRangeBox .rg .l { width: 22px; height: 22px; }
+#mRange { flex: 1; min-width: 0; margin: 0; accent-color: var(--accent); cursor: pointer; }
+#stage { box-shadow: none; }
+#mLens { position: absolute; inset: 0; overflow: hidden; box-shadow: 0 14px 34px rgba(40,20,5,.5), 0 2px 4px rgba(40,20,5,.35); }
+#mSheet { position: absolute; inset: 0; transform-origin: 0 0; } #mSheet #canvas { box-shadow: none; }
+#mOver.grab { cursor: grab; } #mOver.grabbing { cursor: grabbing; }
+#mZoom { position: absolute; right: 8px; bottom: 10px; z-index: 5; display: flex; background: rgba(74,46,20,.55); border-radius: 20px; overflow: hidden; }
+#mZoom button { border: 0; background: none; color: var(--chalk); height: 34px; min-width: 34px; padding: 0 8px; font-size: 20px; line-height: 1; } #mZoom #zoomReset { font-size: 15px; min-width: 52px; }
+#mZoom button:hover:not(:disabled) { background: var(--accent-ink); } #mZoom button:disabled { opacity: .4; cursor: default; } #mZoom.on #zoomReset { color: #ffe08a; }
+body.busy #mZoom { pointer-events: none; opacity: .5; }
+#mLow { align-self: stretch; border: 2px solid transparent; border-radius: 10px; padding: 3px 8px; background: rgba(74,46,20,.45); color: var(--chalk); font-size: 15px; text-align: left; line-height: 1.15; text-shadow: 0 1px 2px rgba(40,20,5,.6); }
+#mLow:not(:disabled) { background: #b8461c; } #mLow:not(:disabled):hover { background: #d0521f; } #mLow.on { border-color: #ffe08a; } #mLow:disabled { opacity: .6; cursor: default; }
+.reg.low { background: #fde6da; box-shadow: inset 5px 0 0 #e8481e, 0 2px 5px rgba(40,20,5,.35); } .reg.low small { color: #a8330f; font-weight: 700; }
+#winLow { margin: 0; } #winLow p { margin: 2px 0 6px; font-size: 16px; } #winLow .lowRow { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.lowChip { display: flex; align-items: center; gap: 6px; border: 2px solid #e8481e; border-radius: 12px; background: #fff; padding: 3px 9px; font-size: 15px; } .lowChip:hover { background: #fde6da; }
+.lowChip .sw { width: 34px; height: 20px; border: 1.5px solid var(--ink); border-radius: 4px; background: linear-gradient(to right, var(--target) 0 50%, var(--now) 50% 100%), #fff; } .lowChip small { color: #a8330f; font-weight: 700; }
+/* the score is never covered, and a low window keeps room for the list of parts */
+#mScore, #mLow, #mHint, #mName, #mBy { flex: none; } #mRegions { min-height: 110px; }
+@media (max-height: 800px) { #right .tags { gap: 2px; } #right .tags button { min-height: 0; height: 31px; padding-top: 2px; padding-bottom: 2px; font-size: 15px; } #right { overflow-y: auto; overflow-x: hidden; gap: 5px; } }

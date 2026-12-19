@@ -1,0 +1,30 @@
+<!doctype html>
+<html data-web lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drop Bloom</title>
+<link rel="stylesheet" href="./game.css">
+<link rel="stylesheet" href="./museum/museum.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="cross"></div>
+<div id="plaque"></div>
+<div id="enter"><div class="card"><h1 data-i18n="mu.title"></h1><p data-i18n="mu.how"></p><p class="count" id="muCount"></p>
+  <div class="row"><button type="button" id="muWalk" data-i18n="mu.walk"></button><button type="button" id="muDeco" data-i18n="mu.decorate"></button><button type="button" id="muPuzzle" data-i18n="ms.title"></button><button type="button" id="muHome" data-i18n="pz.home"></button></div>
+  <div class="row"><label><span data-i18n="sound.label"></span> <input type="range" id="vol" min="0" max="1" step="0.05"></label><select id="langSel"></select></div></div></div>
+<div id="newHung"></div>
+<div id="deco"><div class="card">
+  <h2 data-i18n="mu.decorate"></h2>
+  <div class="sec"><b data-i18n="mu.wall"></b><div id="decoWalls" class="opts"><button type="button" data-k="wall" data-v="plain" data-i18n="mu.w.plain"></button><button type="button" data-k="wall" data-v="panel" data-i18n="mu.w.panel"></button><button type="button" data-k="wall" data-v="stripe" data-i18n="mu.w.stripe"></button><button type="button" data-k="wall" data-v="brick" data-i18n="mu.w.brick"></button></div></div>
+  <div class="sec"><b data-i18n="mu.floor"></b><div class="opts"><button type="button" data-k="floor" data-v="wood" data-i18n="mu.f.wood"></button><button type="button" data-k="floor" data-v="marble" data-i18n="mu.f.marble"></button><button type="button" data-k="floor" data-v="dark" data-i18n="mu.f.dark"></button></div></div>
+  <div class="sec"><b data-i18n="mu.frameH"></b><div class="opts"><button type="button" data-k="frame" data-v="gold" data-i18n="mu.fr.gold"></button><button type="button" data-k="frame" data-v="wood" data-i18n="mu.fr.wood"></button><button type="button" data-k="frame" data-v="black" data-i18n="mu.fr.black"></button><button type="button" data-k="frame" data-v="white" data-i18n="mu.fr.white"></button></div><p class="hint" data-i18n="mu.frameKey"></p></div>
+  <div class="sec"><b data-i18n="mu.light"></b><div class="opts"><button type="button" data-k="light" data-v="day" data-i18n="mu.l.day"></button><button type="button" data-k="light" data-v="evening" data-i18n="mu.l.evening"></button></div></div>
+  <div class="sec"><b data-i18n="mu.props"></b><div class="opts"><button type="button" class="toggle" data-t="plants" data-i18n="mu.plants"></button><button type="button" class="toggle" data-t="sculptures" data-i18n="mu.sculptures"></button><button type="button" class="toggle" data-t="benches" data-i18n="mu.benches"></button></div></div>
+  <div class="row"><button type="button" id="decoClose" data-i18n="mu.close"></button></div>
+</div></div>
+<div id="look"><div class="frame"><img id="lookMine" alt=""><img id="lookOrig" alt=""></div><p id="lookText"></p><p class="hint" data-i18n="mu.lookHow"></p></div>
+<script type="module" src="./museum/museum.js"></script>
+</body>
+</html>

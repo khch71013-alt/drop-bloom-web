@@ -1,0 +1,45 @@
+/* The museum: the 3D view fills the window; the welcome card, the plaque and the close look sit over it. */
+html, body { display: block !important; background: #e9e2d4 !important; }
+#view { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; cursor: pointer; }
+#cross { position: fixed; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: rgba(59,49,41,.55); box-shadow: 0 0 0 2px rgba(255,255,255,.6); display: none; pointer-events: none; }
+#cross.on { display: block; }
+#plaque { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); background: var(--paper); color: var(--ink); padding: 8px 18px; font-size: 19px; box-shadow: 0 6px 16px rgba(40,20,5,.35); opacity: 0; transition: opacity .2s; pointer-events: none; white-space: nowrap; }
+#plaque.on { opacity: 1; }
+#enter { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(60,40,20,.28); transition: opacity .25s; }
+#enter.off { opacity: 0; pointer-events: none; }
+#enter .card { background: var(--paper); color: var(--ink); padding: 26px 34px 22px; max-width: 560px; box-shadow: 0 24px 50px rgba(40,20,5,.5); text-align: center; }
+#enter h1 { margin: 0 0 8px; font-size: 40px; } #enter p { margin: 0 0 10px; font-size: 18px; line-height: 1.45; color: var(--ink-dim); } #enter .count { color: var(--accent-ink); font-size: 20px; }
+#enter .row { display: flex; gap: 10px; justify-content: center; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+#enter button { background: #fff; border: 2px solid var(--ink); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; padding: 4px 16px; font-size: 18px; } #enter button:hover { background: #fdf3d8; }
+#muWalk { background: var(--accent) !important; }
+#enter select { color: var(--ink); text-shadow: none; border-bottom-color: var(--ink-dim); background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); }
+#enter input[type=range] { accent-color: var(--accent-ink); vertical-align: middle; }
+#look { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: rgba(30,22,14,.86); color: var(--chalk); cursor: pointer; }
+#look.on { display: flex; }
+#look .frame { display: flex; gap: 26px; align-items: center; }
+#look img { max-height: 76vh; max-width: 44vw; background: #fff; padding: 14px; box-shadow: 0 0 0 10px #8a6a3c, 0 20px 40px rgba(0,0,0,.5); }
+#look p { margin: 0; font-size: 20px; } #look .hint { font-size: 15px; color: var(--chalk-dim); }
+/* 꾸미기 */
+#deco { position: fixed; right: 18px; top: 18px; display: none; z-index: 5; }
+#deco.on { display: block; }
+#deco .card { width: 330px; background: var(--paper); color: var(--ink); padding: 16px 18px 14px; box-shadow: 0 16px 36px rgba(40,20,5,.45); display: flex; flex-direction: column; gap: 10px; }
+#deco h2 { margin: 0; font-size: 26px; } #deco .sec b { display: block; font-size: 16px; margin-bottom: 4px; } #deco .hint { margin: 4px 0 0; font-size: 13px; color: var(--ink-dim); }
+#deco .opts { display: flex; gap: 6px; flex-wrap: wrap; }
+#deco .opts button { background: #fff; border: 2px solid var(--ink); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; padding: 2px 10px; font-size: 15px; }
+#deco .opts button.on { background: var(--accent); }
+#deco .opts button.sw { width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 2px solid rgba(59,49,41,.4); }
+#deco .opts button.sw.on { outline: 3px solid var(--accent-ink); outline-offset: 2px; }
+#deco .row { display: flex; justify-content: flex-end; } #deco .row button { background: #fff; border: 2px solid var(--ink); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; padding: 3px 14px; font-size: 16px; }
+#newHung { position: fixed; left: 50%; top: 26px; transform: translate(-50%, -20px); background: var(--paper); color: var(--ink); padding: 10px 22px; font-size: 22px; box-shadow: 0 8px 20px rgba(40,20,5,.4); opacity: 0; transition: opacity .5s, transform .5s; pointer-events: none; z-index: 6; }
+#newHung.on { opacity: 1; transform: translate(-50%, 0); }
+/* 펜화 (12-17): everything over the view is black on white as well; only the paintings have colour */
+html:root { --paper: #fdfdfb; --ink: #161616; --ink-dim: #555; --accent: #161616; --accent-ink: #161616; --chalk: #161616; --chalk-dim: #555; }
+html, body { background: #fdfdfb !important; } html.night, html.night body { background: #0c0c0d !important; }
+#cross { background: #161616; box-shadow: 0 0 0 2px #fff; }
+#plaque, #newHung, #enter .card, #deco .card { border: 2px solid #161616; box-shadow: 5px 6px 0 rgba(22,22,22,.16); }
+#enter { background: rgba(253,253,251,.6); } html.night #enter { background: rgba(12,12,13,.6); }
+#vol { accent-color: #161616; filter: grayscale(1); } #look, #look p { text-shadow: none; } #enter h1, #deco h2 { color: #161616; }
+#enter button:hover, #deco button:hover { background: #ececea; }
+#muWalk, #deco .opts button.on { background: #161616 !important; color: #fff; } #muWalk:hover { background: #444 !important; }
+#look { background: rgba(253,253,251,.97); } #look img { box-shadow: 0 0 0 2px #161616, 0 0 0 11px #fff, 0 0 0 13px #161616, 10px 14px 0 13px rgba(22,22,22,.12); }
+#look .frame { gap: 52px; margin-bottom: 18px; }

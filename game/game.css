@@ -1,0 +1,265 @@
+/* "화실 책상" skin (2026-10-31): the sheet sits on a wooden desk; the controls are the things on it —
+   a paint tin (palette), a mixing dish (water/pigment pad), kraft tags (actions), a paper stack (gallery),
+   a sticky note (first-run guide). Props are AI-generated once and shipped as WebP in ./ui (see NOTICE.md).
+   Layout (10-31 evening): the sheet fills the middle; the paint things stand left of it, the sheet
+   settings and actions right of it. Element ids are the game's API (game.js, onboarding, tests). */
+@font-face { font-family: "Gaegu"; src: url(./fonts/Gaegu-Regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Gaegu"; src: url(./fonts/Gaegu-Bold.ttf) format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Nanum Pen"; src: url(./fonts/NanumPenScript-Regular.ttf) format("truetype"); font-display: swap; }
+@font-face { font-family: "Klee One"; src: url(./fonts/KleeOne-Regular.ttf) format("truetype"); font-display: swap; }
+@font-face { font-family: "LXGW WenKai"; src: url(./fonts/LXGWWenKai-Regular.ttf) format("truetype"); font-display: swap; }
+@font-face { font-family: "Caveat"; src: url(./fonts/Caveat-Variable.ttf) format("truetype"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --hand: "Gaegu", "Caveat", "Klee One", "LXGW WenKai", "Segoe UI", sans-serif;   /* Korean + Latin from Gaegu, the rest from the fallbacks */
+  --ink: #3b3129; --ink-dim: #7d6c5a;                          /* pencil on paper */
+  --chalk: #fff6e3; --chalk-dim: #efdcbc;                      /* chalk on wood */
+  --accent: #e9c46a; --accent-ink: #b8862b;                     /* a yellow tag = selected */
+  --paper: #fbfaf5; --wood-dark: #4a2e14;
+  --side: 186px;                                                /* width of each side column */
+}
+/* per-language hand: Japanese from Klee One, Chinese from LXGW WenKai (a Klee derivative), Cyrillic and
+   accented Latin from Caveat (Gaegu has Hangul + basic Latin only) */
+:root[lang="ja"] { --hand: "Klee One", "Gaegu", sans-serif; }
+:root[lang="zh"], :root[lang="zh-TW"] { --hand: "LXGW WenKai", "Klee One", "Gaegu", sans-serif; }
+:root[lang="ru"] { --hand: "Caveat", "Gaegu", sans-serif; font-size: 105%; }
+:root[lang="de"], :root[lang="fr"], :root[lang="es"], :root[lang="pt"] { --hand: "Caveat", "Gaegu", sans-serif; font-size: 105%; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; color: var(--chalk); font: 17px/1.3 var(--hand); overflow: hidden;
+  background: #a9825a url(./ui/wood.webp) center / cover no-repeat; }
+body { display: grid; grid-template-columns: var(--side) 1fr var(--side); grid-template-rows: 100%; }
+aside { display: none !important; }
+#error { color: #e98a7a; }
+
+/* chalk-on-wood controls: selects and plain buttons outside the props */
+select { appearance: none; -webkit-appearance: none; background: transparent; color: var(--chalk); border: 0; border-bottom: 2px dashed rgba(255,246,227,.55); border-radius: 0; padding: 2px 22px 2px 4px; font: inherit; font-size: 17px; cursor: pointer; text-shadow: 0 1px 2px rgba(40,20,5,.6); max-width: 100%;
+  background-image: linear-gradient(45deg, transparent 50%, var(--chalk) 50%), linear-gradient(135deg, var(--chalk) 50%, transparent 50%); background-position: right 10px top 55%, right 5px top 55%; background-size: 5px 5px; background-repeat: no-repeat; }
+select:hover { border-bottom-color: var(--chalk); }
+select option { background: var(--paper); color: var(--ink); text-shadow: none; }
+button { font: inherit; cursor: pointer; color: var(--ink); }
+.label { color: var(--chalk-dim); font-size: 14px; line-height: 1.2; text-align: center; text-shadow: 0 1px 2px rgba(40,20,5,.6); }
+.group { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.group .row { display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+/* ---- the sheet, taped to the desk, as large as the middle allows */
+main { display: flex; align-items: center; justify-content: center; padding: 26px 12px 22px; min-height: 0; min-width: 0; }
+#stage { position: relative; aspect-ratio: 4 / 3; width: 100%; max-height: 100%; max-width: calc((100vh - 48px) * 4 / 3); }
+#canvas { display: block; width: 100%; height: 100%; box-shadow: 0 14px 34px rgba(40,20,5,.5), 0 2px 4px rgba(40,20,5,.35); touch-action: none; cursor: crosshair; }
+#overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#lineart { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: multiply; }
+#gameInput { position: absolute; inset: 0; touch-action: none; cursor: crosshair; }
+#holdRing { position: absolute; width: 56px; height: 56px; border-radius: 50%; border: 2px dashed var(--ink-dim); transform: translate(-50%, -50%); pointer-events: none; opacity: 0; }
+#holdRing.on { opacity: .8; transition: none; }
+.tape { position: absolute; width: 118px; height: 15px; background: url(./ui/tape.webp) center / 100% 100% no-repeat; pointer-events: none; z-index: 3; opacity: .95; filter: drop-shadow(0 1px 1px rgba(40,20,5,.35)); }
+.tape.tl { left: -36px; top: -4px; transform: rotate(-36deg); }
+.tape.tr { right: -36px; top: -4px; transform: rotate(36deg); }
+
+/* ---- left column: paint tin (stood upright), mixing dish, drop size */
+#left, #right { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 16px 10px 14px; min-height: 0; overflow: hidden; }
+#left { justify-content: flex-start; }
+.tinWrap { width: 136px; height: 344px; filter: drop-shadow(0 8px 12px rgba(40,20,5,.4)); }
+#gamePalette { position: relative; width: 344px; aspect-ratio: 1852 / 732; background: url(./ui/tin.webp) center / 100% 100% no-repeat; transform: translateX(136px) rotate(90deg); transform-origin: top left; }
+.tin .label { max-width: 160px; }
+/* a dried cake of paint in each well: the pigment colour under a greyscale cake texture (shape from its alpha,
+   cracks and rim from its light), a dip shadow and a small sheen on top */
+.swatch { position: absolute; width: 10.4%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 0; padding: 0; cursor: pointer;
+  background: url(./ui/cake.webp) center / 100% 100% no-repeat, radial-gradient(circle at 46% 42%, color-mix(in srgb, var(--t) 35%, var(--c)) 0, var(--c) 40%, color-mix(in srgb, var(--c) 78%, black) 100%);
+  background-blend-mode: hard-light, normal;
+  -webkit-mask: url(./ui/cake.webp) center / 100% 100% no-repeat; mask: url(./ui/cake.webp) center / 100% 100% no-repeat;
+  box-shadow: inset 0 0 12px rgba(0,0,0,.5), inset 0 2px 3px rgba(0,0,0,.25); transition: transform .12s; }
+.swatch::after { content: ""; position: absolute; left: 24%; top: 14%; width: 26%; height: 14%; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(255,255,255,.22), rgba(255,255,255,0) 70%); pointer-events: none; }
+.swatch:hover { transform: translate(-50%, -50%) scale(1.07); }
+.swatch.on { transform: translate(-50%, -50%) scale(1.07); box-shadow: inset 0 0 12px rgba(0,0,0,.5), inset 0 2px 3px rgba(0,0,0,.25), inset 0 0 0 3px rgba(233,196,106,.95); }
+.swatch.water { background: radial-gradient(circle at 35% 30%, #fff 0, #d5e9ff 45%, #8fbef0 100%); background-blend-mode: normal; -webkit-mask: none; mask: none; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(90,140,190,.5), inset -3px -4px 8px rgba(60,110,170,.35); }
+.swatch.water.on { box-shadow: inset 0 0 0 1px rgba(90,140,190,.5), inset -3px -4px 8px rgba(60,110,170,.35), 0 0 0 3px var(--accent); }
+.swatch.water::after { display: none; }
+/* well centres as fractions of the tin image (2 rows x 7; 13 used, the water last) */
+.swatch:nth-child(1)  { left: 10.8%; top: 28.8%; } .swatch:nth-child(2)  { left: 23.9%; top: 28.8%; } .swatch:nth-child(3)  { left: 36.9%; top: 28.8%; } .swatch:nth-child(4)  { left: 50%;   top: 28.8%; }
+.swatch:nth-child(5)  { left: 63.1%; top: 28.8%; } .swatch:nth-child(6)  { left: 76.1%; top: 28.8%; } .swatch:nth-child(7)  { left: 89.2%; top: 28.8%; }
+.swatch:nth-child(8)  { left: 10.8%; top: 63.8%; } .swatch:nth-child(9)  { left: 23.9%; top: 63.8%; } .swatch:nth-child(10) { left: 36.9%; top: 63.8%; } .swatch:nth-child(11) { left: 50%;   top: 63.8%; }
+.swatch:nth-child(12) { left: 63.1%; top: 63.8%; } .swatch:nth-child(13) { left: 76.1%; top: 63.8%; } .swatch:nth-child(14) { left: 89.2%; top: 63.8%; }
+/* 먹: an ink stick's matte black, no cake sheen */
+.swatch[data-name="Sumi Ink"] { background-blend-mode: soft-light, normal; } .swatch[data-name="Sumi Ink"]::after { opacity: .5; }
+
+/* mixing dish: x = water, y = pigment */
+#pad { position: relative; width: 112px; aspect-ratio: 671 / 715; background: url(./ui/dish.webp) center / 100% 100% no-repeat; cursor: crosshair; touch-action: none; filter: drop-shadow(0 6px 10px rgba(40,20,5,.4)); }
+#pad::before { content: ""; position: absolute; inset: 11% 10% 10% 11%; border-radius: 4px; pointer-events: none;
+  background: linear-gradient(to right, rgba(120,170,220,.05), rgba(90,150,215,.55)), linear-gradient(to top, rgba(0,0,0,0), rgba(60,40,20,.5)); }
+#padKnob { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid var(--accent-ink); box-shadow: 0 1px 3px rgba(0,0,0,.4); transform: translate(-50%, -50%); pointer-events: none; }
+.mix .label { max-width: 160px; }
+.presets { display: flex; gap: 10px; }
+.presets button { background: none; border: 0; padding: 0 2px; color: var(--chalk-dim); font-size: 15px; text-shadow: 0 1px 2px rgba(40,20,5,.6); border-bottom: 2px solid transparent; }
+.presets button:hover { color: var(--chalk); border-bottom-color: var(--chalk-dim); }
+
+/* drop size: three droplets */
+.drops .row { gap: 12px; }
+button[data-size] { background: none; border: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 38px; color: var(--chalk-dim); font-size: 15px; text-shadow: 0 1px 2px rgba(40,20,5,.6); }
+button[data-size] i { display: block; background: radial-gradient(circle at 35% 30%, #cfe6ff, #7fb3e0 60%, #4f8fc9); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; transform: rotate(45deg); box-shadow: inset -3px -3px 6px rgba(0,0,0,.25), 0 2px 3px rgba(40,20,5,.35); opacity: .7; }
+button[data-size=small] i { width: 12px; height: 12px; } button[data-size=medium] i { width: 20px; height: 20px; } button[data-size=large] i { width: 30px; height: 30px; }
+button[data-size].on { color: var(--chalk); } button[data-size].on i { opacity: 1; outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 50%; }
+
+/* ---- right column: the sheet's settings (chalk menu + pencil status), kraft tags, the paper stack */
+#right { justify-content: flex-start; }
+#right .menu { display: flex; flex-direction: column; align-items: stretch; gap: 6px; width: 100%; }
+#right .menu select { width: 100%; }
+#status { color: var(--chalk-dim); font-size: 14px; line-height: 1.3; text-shadow: 0 1px 2px rgba(40,20,5,.6); font-variant-numeric: tabular-nums; padding: 2px 4px 0; }
+#status b { color: var(--chalk); font-weight: 700; font-size: 17px; }
+#status .warn { color: #ffd27a; }
+/* kraft tags: the image is sliced so the hole stays on the left and the body stretches under the text */
+.tags { align-items: stretch; gap: 5px; width: 100%; }
+.tags button { height: 34px; padding: 2px 10px 0 2px; border: solid transparent; border-width: 0 5px 0 28px; border-image: url(./ui/tag.webp) 0 20 0 150 fill / 0 5px 0 28px / 0 stretch;
+  background: none; color: #4a3b2a; font-weight: 700; font-size: 16px; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; filter: drop-shadow(0 3px 3px rgba(40,20,5,.4)); transition: transform .1s, filter .1s; }
+.tags button:hover { filter: drop-shadow(0 4px 5px rgba(40,20,5,.5)) brightness(1.04); transform: translateX(2px); }
+.tags button:active, .tags button.on { transform: translateX(1px); filter: drop-shadow(0 1px 2px rgba(40,20,5,.4)) sepia(.3) saturate(2.2) hue-rotate(-8deg) brightness(1.08); }
+.tags button:disabled { opacity: .6; }
+.tags button.hold { user-select: none; }
+.works { margin-top: auto; gap: 10px; }
+#gallery { width: 118px; height: 136px; border: 0; padding: 0 0 2px; background: url(./ui/stack.webp) center top / 104px auto no-repeat; display: flex; align-items: flex-end; justify-content: center; color: var(--chalk); font-size: 18px; text-shadow: 0 1px 2px rgba(40,20,5,.6); filter: drop-shadow(0 8px 10px rgba(40,20,5,.4)); transition: transform .12s; }
+#gallery:hover { transform: translateY(-2px) rotate(-1deg); }
+#langSel { font-size: 15px; width: 100%; }
+.sound { display: flex; align-items: center; gap: 6px; width: 100%; }
+.sound .label { font-size: 15px; }
+#vol { flex: 1 1 40px; width: 40px; min-width: 0; accent-color: var(--accent); height: 18px; cursor: pointer; }
+.sound .label { flex: 0 0 auto; }
+#mute { background: none; border: 0; padding: 0 2px; font-size: 17px; line-height: 1; filter: drop-shadow(0 1px 1px rgba(40,20,5,.5)); }
+#mute.on { opacity: .6; }
+#soundCfg { background: none; border: 0; padding: 0 2px; font-size: 16px; line-height: 1; filter: drop-shadow(0 1px 1px rgba(40,20,5,.5)); opacity: .85; }
+#soundCfg:hover { opacity: 1; }
+#soundDlg { width: min(520px, 92vw); }
+#mixList { display: grid; grid-template-columns: auto 1fr 3.2em; gap: 8px 12px; align-items: center; max-height: 60vh; overflow: auto; padding: 2px 4px; }
+#mixList .h { grid-column: 1 / -1; margin-top: 6px; font-weight: 700; color: var(--ink-dim); font-size: 15px; border-bottom: 1px dashed var(--ink-dim); }
+#mixList label { white-space: nowrap; }
+#mixList input[type=range] { width: 100%; accent-color: var(--accent-ink); }
+#mixList output { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-dim); font-size: 15px; }
+
+/* ---- loading / fatal: a note on the desk */
+#loading { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; background: #a9825a url(./ui/wood.webp) center / cover no-repeat; transition: opacity .45s ease; }
+#loading.hide { opacity: 0; pointer-events: none; }
+#loading .card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; width: 300px; height: 300px; padding: 30px; background: url(./ui/note.webp) center / 100% 100% no-repeat; color: var(--ink); font-size: 21px; text-align: center; transform: rotate(-2deg); filter: drop-shadow(0 10px 14px rgba(40,20,5,.45)); }
+#loading .spinner { width: 34px; height: 34px; border-radius: 50%; border: 3px dashed var(--ink-dim); animation: spin 1.4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#fatal { position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; padding: 24px; background: #a9825a url(./ui/wood.webp) center / cover no-repeat; }
+#fatal.on { display: flex; }
+#fatal .card { max-width: 560px; background: var(--paper); color: var(--ink); padding: 26px 28px; box-shadow: 0 18px 40px rgba(40,20,5,.5); }
+#fatal h2 { margin: 0 0 10px; font-size: 24px; }
+#fatal p { margin: 0 0 10px; line-height: 1.45; font-size: 18px; }
+#fatal p.hint { color: var(--ink-dim); }
+
+/* ---- dialogs: a sheet of paper laid on the desk, taped at the top */
+dialog { background: var(--paper); color: var(--ink); border: 0; border-radius: 2px; padding: 24px 26px 20px; box-shadow: 0 24px 50px rgba(40,20,5,.55), 0 2px 4px rgba(40,20,5,.3); font: 17px/1.4 var(--hand); overflow: visible; }
+dialog::backdrop { background: rgba(50,30,10,.45); }
+dialog::before { content: ""; position: absolute; left: 50%; top: -9px; width: 118px; height: 15px; margin-left: -59px; background: url(./ui/tape.webp) center / 100% 100% no-repeat; transform: rotate(-2deg); opacity: .95; }
+#importDlg { width: min(560px, 92vw); } #galleryDlg, #exportDlg { width: min(760px, 92vw); } #infoDlg { width: min(640px, 92vw); }
+.dlgBody { display: flex; flex-direction: column; gap: 10px; }
+.dlgBody .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.dlgBody h2 { margin: 0; font-size: 24px; font-weight: 700; }
+.dlgBody p.hint, .dlgBody label.hint, .dlgBody span.hint { margin: 0; color: var(--ink-dim); font-size: 16px; line-height: 1.45; }
+dialog button { background: #fff; border: 2px solid var(--ink); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; padding: 3px 14px; font-size: 17px; }
+dialog button:hover { background: #fdf3d8; }
+dialog button:disabled { opacity: .45; cursor: default; }
+dialog input[type=file] { font: inherit; font-size: 15px; }
+#importPreview { width: 100%; aspect-ratio: 4 / 3; height: auto; background: #fff; border: 1px solid #ddd6c8; }
+#importDlg input[type=range] { width: 220px; vertical-align: middle; accent-color: var(--accent-ink); }
+#infoText { max-height: 50vh; overflow: auto; white-space: pre-wrap; font: 12px/1.45 ui-monospace, Consolas, monospace; background: #f1ede2; border-radius: 4px; padding: 10px; margin: 0; color: var(--ink); }
+#galleryGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; max-height: 60vh; overflow: auto; padding: 6px 2px; }
+.work { display: flex; flex-direction: column; gap: 6px; background: #fff; padding: 8px 8px 8px; box-shadow: 0 4px 10px rgba(40,20,5,.25); transform: rotate(-.6deg); }
+.work:nth-child(even) { transform: rotate(.7deg); }
+.work img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #fff; border: 1px solid #e8e3d6; }
+.work .meta { font-size: 14px; color: var(--ink-dim); line-height: 1.35; }
+.work .meta b { color: var(--ink); font-weight: 700; }
+.work .acts { display: flex; gap: 6px; }
+.work .acts button { padding: 1px 10px; font-size: 15px; }
+#galleryGrid .empty { grid-column: 1 / -1; color: var(--ink-dim); padding: 24px; text-align: center; }
+
+/* ---- first-run guide: a sticky note over the top of the sheet; hint dots: pencil circles on the sheet */
+#hints { position: absolute; inset: 0; pointer-events: none; }
+.hint-dot { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 2px dashed var(--ink-dim); display: flex; align-items: center; justify-content: center; color: var(--ink); font-size: 18px; font-weight: 700; background: rgba(233,196,106,.22); animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.12); } }
+#coach { position: fixed; left: 50%; top: 10px; transform: translateX(-50%); z-index: 5; pointer-events: none; opacity: 0; transition: opacity .25s; }
+#coach.on { opacity: 1; }
+#coach .bubble { pointer-events: auto; display: flex; flex-direction: column; gap: 8px; width: 340px; min-height: 180px; padding: 24px 30px 20px 26px; background: url(./ui/note.webp) center / 100% 100% no-repeat; color: var(--ink); font-size: 20px; line-height: 1.35; transform: rotate(-1.5deg); filter: drop-shadow(0 10px 14px rgba(40,20,5,.45)); }
+#coach .step { color: var(--ink-dim); font-size: 16px; font-variant-numeric: tabular-nums; }
+#coach .acts { display: flex; gap: 8px; margin-top: auto; }
+#coach .acts button { background: none; border: 2px solid var(--ink); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; padding: 1px 12px; font-size: 16px; }
+#coach .acts button:hover { background: rgba(255,255,255,.45); }
+.coach-target { outline: 3px dashed var(--accent); outline-offset: 6px; border-radius: 10px; }
+#stage.coach-target { outline-offset: 8px; }
+.tinWrap:has(.coach-target) { outline: 3px dashed var(--accent); outline-offset: 6px; border-radius: 10px; }
+#gamePalette.coach-target { outline: none; }
+
+/* ---- title screen: covers the desk until the player starts; same props, a sheet with blooming drops */
+#title { position: fixed; inset: 0; z-index: 8; display: none; grid-template-columns: 1fr 260px; align-items: center; gap: 24px; padding: 40px 56px 40px 64px; background: #a9825a url(./ui/wood.webp) center / cover no-repeat; }
+#title.on { display: grid; }
+#title .sheet { position: relative; aspect-ratio: 4 / 3; width: 100%; max-height: 100%; max-width: calc((100vh - 80px) * 4 / 3); justify-self: center; background: var(--paper); box-shadow: 0 16px 40px rgba(40,20,5,.5), 0 2px 4px rgba(40,20,5,.35); }
+#title .blobs { position: absolute; inset: 0; mix-blend-mode: multiply; pointer-events: none; overflow: hidden; }
+#title .blobs i { position: absolute; border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%; filter: blur(2px); opacity: 0; transform: scale(.2); animation: bloom 5s cubic-bezier(.2,.7,.2,1) forwards; }
+#title .blobs .b1 { left: 14%; top: 20%; width: 30%; height: 38%; background: radial-gradient(circle at 45% 45%, rgba(246,224,42,.95), rgba(242,165,28,.75) 55%, rgba(242,165,28,0) 72%); animation-delay: .3s; }
+#title .blobs .b2 { left: 36%; top: 36%; width: 34%; height: 42%; background: radial-gradient(circle at 50% 50%, rgba(61,88,201,.85), rgba(31,111,194,.7) 50%, rgba(31,111,194,0) 72%); animation-delay: 1.3s; }
+#title .blobs .b3 { left: 58%; top: 16%; width: 26%; height: 32%; background: radial-gradient(circle at 50% 50%, rgba(217,64,122,.85), rgba(232,67,44,.6) 55%, rgba(232,67,44,0) 72%); animation-delay: 2.2s; }
+#title .blobs .b4 { left: 22%; top: 55%; width: 28%; height: 34%; background: radial-gradient(circle at 50% 50%, rgba(43,154,160,.8), rgba(30,138,90,.55) 55%, rgba(30,138,90,0) 72%); animation-delay: 3.1s; }
+#title .blobs .b5 { left: 66%; top: 52%; width: 22%; height: 28%; background: radial-gradient(circle at 50% 50%, rgba(112,68,179,.8), rgba(112,68,179,.5) 55%, rgba(112,68,179,0) 72%); animation-delay: 3.9s; }
+@keyframes bloom { 0% { opacity: 0; transform: scale(.15); } 12% { opacity: .95; } 100% { opacity: .8; transform: scale(1); } }
+#title h1 { position: absolute; left: 7%; bottom: 20%; margin: 0; font: 400 clamp(44px, 7vw, 96px)/1 "Nanum Pen", var(--hand); color: var(--ink); letter-spacing: .02em; text-shadow: 0 1px 0 rgba(255,255,255,.6); }
+:root[lang="ja"] #title h1, :root[lang="zh"] #title h1, :root[lang="zh-TW"] #title h1 { font-family: var(--hand); }
+:root[lang="en"] #title h1, :root[lang="de"] #title h1, :root[lang="fr"] #title h1, :root[lang="es"] #title h1, :root[lang="pt"] #title h1, :root[lang="ru"] #title h1 { font-family: "Caveat", var(--hand); font-weight: 700; }
+#title .tagline { position: absolute; left: 7.5%; bottom: 11%; margin: 0; font-size: clamp(16px, 1.8vw, 24px); color: var(--ink-dim); }
+#title .menu { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+#title .menu button { height: 44px; font-size: 20px; border-width: 0 6px 0 36px; border-image-width: 0 6px 0 36px; padding-left: 4px; }
+#title .menu button:disabled { opacity: .45; cursor: default; transform: none; }
+#title .menu #tMasters { height: 56px; font-size: 27px; }
+#title .menu #tPuzzle { font-size: 18px; }
+#title .menu select { margin-top: 14px; font-size: 16px; }
+#title .ver { color: var(--chalk-dim); font-size: 14px; text-align: right; text-shadow: 0 1px 2px rgba(40,20,5,.6); }
+
+/* ---- signature: a layer over the sheet, the pad in its dialog, the "done" stamp in the gallery, a toast */
+#sign { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: multiply; }
+.tags button.sign { filter: drop-shadow(0 3px 3px rgba(40,20,5,.4)) sepia(.25) saturate(1.8) hue-rotate(-12deg); }
+#signDlg { width: min(640px, 92vw); }
+#signPad { width: 100%; aspect-ratio: 560 / 180; height: auto; background: #fff; border: 2px dashed var(--ink-dim); border-radius: 4px; cursor: crosshair; touch-action: none; }
+#signPad.shake { animation: shake .4s; }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+#signName { flex: 1; min-width: 120px; font: inherit; padding: 3px 8px; border: 0; border-bottom: 2px dashed var(--ink-dim); background: transparent; color: var(--ink); }
+dialog button.primary { background: var(--accent); }
+.steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; color: var(--ink); }
+.steps li { line-height: 1.5; } .steps button { margin-left: 6px; padding: 1px 10px; font-size: 15px; }
+.steps .links a { color: var(--accent-ink); font-weight: 700; }
+.steps input[type=file] { display: block; margin-top: 2px; }
+.work.done { outline: 3px solid rgba(233,196,106,.9); }
+.work .badge { position: absolute; right: 10px; top: 10px; padding: 1px 8px; border: 2px solid #b4342a; border-radius: 4px; color: #b4342a; font-weight: 700; font-size: 14px; transform: rotate(-8deg); background: rgba(255,255,255,.7); }
+.work { position: relative; }
+#toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px); z-index: 9; padding: 8px 18px; background: var(--paper); color: var(--ink); font-size: 18px; box-shadow: 0 8px 20px rgba(40,20,5,.45); opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; }
+#toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---- the book (도감): tabs in the gallery dialog, a grid of pages, the suggestions beside it */
+.tabs { display: flex; gap: 4px; }
+.tabs .tab { background: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; padding: 2px 10px; font-size: 24px; font-weight: 700; color: var(--ink-dim); }
+.tabs .tab.on { color: var(--ink); border-bottom-color: var(--accent); }
+.bookBody { display: grid; grid-template-columns: 1fr 230px; gap: 16px; max-height: 60vh; }
+#bookGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; overflow: auto; padding: 4px 2px; align-content: start; }
+#bookGrid .page { position: relative; border: 0; padding: 4px 4px 2px; background: #fff; box-shadow: 0 2px 6px rgba(40,20,5,.2); text-align: center; cursor: pointer; transition: transform .12s; }
+#bookGrid .page:hover { transform: translateY(-2px) rotate(-.5deg); }
+#bookGrid .page img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; opacity: .28; filter: grayscale(1); }
+#bookGrid .page.filled img { opacity: 1; filter: none; }
+#bookGrid .page.filled::after { content: "✓"; position: absolute; right: 6px; top: 6px; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--ink); font-size: 14px; font-weight: 700; line-height: 22px; }
+#bookGrid .page .cap { display: block; font-size: 13px; color: var(--ink-dim); line-height: 1.2; padding: 3px 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#bookGrid .page.filled .cap { color: var(--ink); }
+.tryBox { overflow: auto; padding-right: 4px; }
+.tryBox h3 { margin: 0 0 4px; font-size: 18px; }
+.tryBox p.hint { font-size: 14px; }
+#tryList { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+#tryList li { display: flex; gap: 8px; align-items: baseline; font-size: 15px; color: var(--ink-dim); }
+#tryList li i { flex: 0 0 18px; height: 18px; border: 2px dashed var(--ink-dim); border-radius: 4px; font-style: normal; font-size: 13px; line-height: 15px; text-align: center; color: var(--ink); }
+#tryList li.met { color: var(--ink); } #tryList li.met i { border-style: solid; background: var(--accent); border-color: var(--accent); }
+
+/* 12-19 web build: a phone held upright has no room for the sheet and both panels; ask for landscape (pen on paper, no colour) */
+@media (orientation: portrait) and (max-width: 640px) {
+  body::after { content: "↻\A\A Turn your phone sideways to play."; white-space: pre-wrap; position: fixed; inset: 0; z-index: 10000; display: grid; place-content: center; text-align: center; padding: 32px; background: #fdfdfb; color: #161616; font: 22px/1.5 "Gaegu", "Nanum Pen", sans-serif; }
+  html:lang(ko) body::after { content: "↻\A\A 휴대폰을 가로로 돌려 주세요."; }
+  html:lang(ja) body::after { content: "↻\A\A スマホを横向きにしてください。"; }
+}
+
+/* 12-19 web build (<html data-web>, scripts/build-web.cjs): no museum on the web; its buttons are gone, the result window keeps
+   save / paint again / list. The PC build keeps all of it. */
+html[data-web] #tMuseum, html[data-web] #mMuseum, html[data-web] #mMuseum2, html[data-web] #winMuseum { display: none !important; }
