@@ -57,7 +57,9 @@ Steamworks SDK는 Valve의 Steamworks SDK 이용 약관에 따릅니다.
 책상 나무결, 팔레트 통, 혼합 접시, 마스킹 테이프, 종이 꼬리표, 종이 더미, 메모지(`game/ui/`)는 AI 이미지 생성(Scenario, GPT Image 2.5 Flare, 2026-10-31)으로 만든 뒤 잘라내고 줄인 것입니다. Steam의 AI 콘텐츠 공개 설문에 선화와 함께 "사전 생성 AI 콘텐츠"로 기재합니다.
 
 ## 효과음
-`game/sfx/`의 소리 10개(물감 방울·물방울·큰 방울, 팔레트 통 두드림, 물병, 종이, 테이프, 헤어드라이어 루프·끄기, 젖은 붓)는 AI 음향 생성(Scenario의 ElevenLabs Sound Effects 2, 2026-10-31)으로 만들었습니다. 스며드는 꼬리·채우기·접시·되돌리기 소리는 코드에서 Web Audio 노이즈로 합성합니다. Steam의 AI 콘텐츠 공개 설문에 "사전 생성 AI 콘텐츠"로 함께 기재합니다.
+`game/sfx/`의 소리 10개(물감 방울·물방울·큰 방울, 팔레트 통 두드림, 물병, 종이, 테이프, 헤어드라이어 루프·끄기, 젖은 붓)는 AI 음향 생성(Scenario의 ElevenLabs Sound Effects 2, 2026-10-31)으로 만들었습니다. 스며드는 꼬리·채우기·접시·되돌리기 소리는 코드에서 Web Audio 노이즈로 합성합니다. Steam의 AI 콘텐츠 공개 설문에 "사전 생성 AI 콘텐츠"로 함께 기재합니다. 2026-12-19에 물감 방울·물방울 소리를 다시 만들고 소금 소리(`salt.mp3`)를 더했습니다(Scenario의 ElevenLabs Sound Effects v3). 도구 효과음, 칸이 맞을 때와 완성할 때 나는 소리, 버튼 소리는 이 녹음 소리들의 음높이와 길이를 바꿔 씁니다.
+
+같은 날 아래 소리는 Freesound의 CC0(퍼블릭 도메인) 녹음으로 바꿨습니다. 출처 표기 의무는 없지만 기록해 둡니다(잘라서 크기만 맞춤). `drop.mp3` = 683102 (florianreichelt), `drop-water.mp3` = 166325, `pipette.mp3` = 841488 (hanasmusic), `spray.mp3` = 629511 (Abir19), `ding.mp3` = 66876 (hihirex), `kalimba.mp3` = 625192 (scissorwork), `pencil.mp3` = 632474 (ani_music), `knock.mp3` = 427393 (zembacraftworks), `tin.mp3` = 209014 (OwlStorm, 원래 AI 팔레트 통 소리를 대체), `flick.mp3` = 398039 (swordofkings128), `paper.mp3` = 811255 (NicolasLikesThisWebsite496, 원래 AI 종이 소리를 대체). 번호는 freesound.org/s/<번호>/ 입니다. 실제 녹음이라 AI 콘텐츠가 아닙니다.
 
 ## 선화
 기본 제공 선화 30장(2026-10-31에 20장, 11-05에 10장)은 모두 AI 이미지 생성(Scenario, GPT Image 2.5 Flare)으로 만든 뒤 앱의 파이프라인으로 정리한 것입니다(각 장의 출처는 game/lineart/manifest.json의 source). Steam의 AI 콘텐츠 공개 설문에 "사전 생성 AI 콘텐츠"로 기재합니다. 사용자가 가져온 그림의 권리는 사용자에게 있습니다.

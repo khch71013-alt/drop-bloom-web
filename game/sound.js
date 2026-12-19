@@ -4,7 +4,9 @@
 // Wiring: core.on events drive the simulation sounds; game.js calls the ui.* methods for the props.
 // Audio only starts after the first user gesture (browser rule); volume and mute are remembered.
 const SAMPLES = { tin: 'tin.mp3', water: 'water.mp3', paper: 'paper.mp3', tape: 'tape.mp3', dryer: 'dryer-loop.mp3', dryerOff: 'dryer-off.mp3', brush: 'brush.mp3',
-  drop: 'drop.mp3', dropWater: 'drop-water.mp3', dropBig: 'drop-big.mp3' };   // the drops themselves are recordings-like samples too: pure sine sweeps sounded like lasers
+  drop: 'drop.mp3', dropWater: 'drop-water.mp3', dropBig: 'drop-big.mp3', salt: 'salt.mp3',
+  // 12-19 Freesound CC0 recordings (NOTICE.md): dropper, mist bottle, a finger flick of water, a glass ding, a kalimba note, a pencil on paper, a knock on a table
+  pipette: 'pipette.mp3', spray: 'spray.mp3', flick: 'flick.mp3', ding: 'ding.mp3', kalimba: 'kalimba.mp3', pencil: 'pencil.mp3', knock: 'knock.mp3' };   // the drops themselves are recordings-like samples too: pure sine sweeps sounded like lasers
 const SIZE_PITCH = { small: 1.35, medium: 1, large: 0.78 };
 // the sounds a player can set one by one (sound settings dialog); labels are i18n 'sfx.<key>'
 export const MIX_KEYS = ['drop', 'water', 'fill', 'tin', 'jar', 'tick', 'dryer', 'brush', 'paper', 'tape', 'undo', 'effect', 'chime'];
@@ -38,11 +40,15 @@ export function createSound({ core, storage = localStorage, base = './sfx/' } = 
   // generator likes to give two plops, or a faint tick a second before the plop. Onset = the first 10 ms
   // window whose loudness reaches a quarter of the loudest window; end = the first 80 ms of near-silence
   // after it (faded out over 30 ms). Multi-stroke samples (brush, paper, tape) keep their whole length.
-  const ONESHOT = new Set(['drop', 'dropWater', 'dropBig', 'tin', 'water']);
+  const ONESHOT = new Set(['drop', 'dropWater', 'dropBig', 'tin', 'water', 'pipette', 'ding', 'pencil', 'knock']);
   function condition(buf, isLoop, oneShot) {
     const ch = buf.numberOfChannels, n = buf.length, sr = buf.sampleRate;
     let peak = 0; for (let c = 0; c < ch; c++) { const d = buf.getChannelData(c); for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(d[i])); }
-    const k = peak > 0 ? 0.8 / peak : 1;
+    // 12-19: level by loudness, not by peak — a sharp tap and a long rustle with the same peak sounded far apart
+    // in level (the "too loud / too quiet" complaint). Gain = target / RMS of the loudest 150 ms, capped so the peak stays below 0.9.
+    let loud = 0; { const d0 = buf.getChannelData(0), w = Math.max(1, Math.round(sr * 0.15)), step = Math.round(sr * 0.01);
+      for (let i = 0; i < n; i += step) { let a = 0, m = 0; for (let j = i; j < Math.min(n, i + w); j++, m++) a += d0[j] * d0[j]; if (m) loud = Math.max(loud, Math.sqrt(a / m)); } }
+    const k = peak > 0 ? Math.min(0.9 / peak, loud > 0 ? 0.14 / loud : 1) : 1;
     let start = 0, end = n;
     if (!isLoop) {
       const win = Math.round(sr * 0.01), hop = Math.round(sr * 0.005), env = [];
@@ -81,8 +87,8 @@ export function createSound({ core, storage = localStorage, base = './sfx/' } = 
     const name = wet ? 'dropWater' : pitch < 0.9 ? 'dropBig' : 'drop';
     if (S.buffers[name] || (S.loading && !S.buffers.__done)) {
       const base = name === 'dropBig' ? pitch / 0.78 : pitch;   // the heavy sample is already low
-      play(name, { gain: gain * (wet ? 0.9 : 1.1), rate: base * rnd(0.92, 1.08) });
-      soak({ pitch, water, gain: gain * 0.7 }); return;
+      play(name, { gain: gain * (wet ? 0.9 : name === 'dropBig' ? 1.7 : 1.1), rate: base * rnd(0.92, 1.08) });   // the heavy drop is an older, quieter recording
+      return;   // 12-19: the synthesised soak hiss under it read as electronic; the new samples carry their own tail
     }
     synthDrip({ pitch, water, gain, wet });
   }
@@ -126,6 +132,7 @@ export function createSound({ core, storage = localStorage, base = './sfx/' } = 
   function tick(gain = 0.08) {
     if (!ensure()) return;
     gain *= mx('tick'); S.lastGain.tick = gain; if (gain <= 0) return;
+    if (S.buffers.pencil) { play('pencil', { gain: gain * 1.6, rate: rnd(0.9, 1.1) }); return; }   // 12-19: a pencil touching paper, not a hiss click
     const t = now(), n = noise(), g = S.ctx.createGain(), hp = S.ctx.createBiquadFilter();
     hp.type = 'highpass'; hp.frequency.value = 3000;
     g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
@@ -134,6 +141,7 @@ export function createSound({ core, storage = localStorage, base = './sfx/' } = 
   function whoosh() {   // undo: a short reversed swish
     if (!ensure()) return;
     const k = 0.18 * mx('undo'); S.lastGain.undo = k; if (k <= 0) return;
+    if (S.buffers.paper) { play('paper', { gain: k * 1.2, rate: 1.3, dur: 0.22 }); return; }   // 12-19: a short paper slide
     const t = now(), n = noise(), g = S.ctx.createGain(), bp = S.ctx.createBiquadFilter();
     bp.type = 'bandpass'; bp.Q.value = 0.8; bp.frequency.setValueAtTime(600, t); bp.frequency.exponentialRampToValueAtTime(2400, t + 0.18);
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(k, t + 0.12); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
@@ -142,28 +150,14 @@ export function createSound({ core, storage = localStorage, base = './sfx/' } = 
 
   // ---- 12-19 명화 퍼즐의 소리, all synthesised (no new samples): the effects each sound like what they do, and a
   // soft bell when a part comes right and when a painting is done. 'effect' and 'chime' in the mix.
-  function burst({ at = 0, dur = 0.3, f = 4000, q = 1, gain = 0.1, type = 'bandpass', to = null }) {
-    const t = now() + at, n = noise(), g = S.ctx.createGain(), bp = S.ctx.createBiquadFilter();
-    bp.type = type; bp.Q.value = q; bp.frequency.setValueAtTime(f, t); if (to) bp.frequency.exponentialRampToValueAtTime(to, t + dur);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, gain), t + Math.min(0.04, dur * 0.25)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    n.connect(bp).connect(g).connect(S.master); n.start(t); n.stop(t + dur + 0.05);
-  }
-  function grains(n, span, gain) {   // salt: crystals pattering down, a few at first and then the rest
-    for (let i = 0; i < n; i++) { const at = span * (i / n) ** 1.6 + rnd(0, 0.02); burst({ at, dur: rnd(0.012, 0.03), f: rnd(3500, 7500), q: 3, gain: gain * rnd(0.4, 1) }); }
-  }
-  function bell(freq, { at = 0, gain = 0.12, dur = 1.4 } = {}) {   // a soft struck glass: the note and a quiet inharmonic partial
-    const t = now() + at;
-    for (const [m, a] of [[1, 1], [2.76, 0.18], [5.4, 0.05]]) {
-      const o = S.ctx.createOscillator(), g = S.ctx.createGain(); o.type = 'sine'; o.frequency.value = freq * m;
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain * a, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur / m ** 0.5);
-      o.connect(g).connect(S.master); o.start(t); o.stop(t + dur + 0.1);
-    }
-  }
-  const PENTA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51];
+  // 12-19: every puzzle sound is a recording now (Freesound CC0 + the salt from ElevenLabs); the part and finish notes are
+  // the glass ding and the kalimba tuned to a pentatonic step
+  const STEP = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2, 9 / 4, 5 / 2];
+  const later = (ms, fn) => setTimeout(() => { if (S.ctx) fn(); }, ms);
   const fx = (name, fn) => () => { log(name); const k = mx('effect'); S.lastGain.effect = k; if (k > 0 && ensure()) fn(k); };
 
   // ---- samples
-  function play(name, { gain = 1, rate = 1, loop = false } = {}) {
+  function play(name, { gain = 1, rate = 1, loop = false, dur = 0 } = {}) {
     if (!ensure()) return null;
     const b = S.buffers[name];
     if (!b) {   // still decoding (the first gesture both starts audio and plays): play it as soon as it lands, if that is soon
@@ -174,6 +168,7 @@ export function createSound({ core, storage = localStorage, base = './sfx/' } = 
     src.buffer = b; src.loop = loop; src.playbackRate.value = rate * rnd(0.96, 1.04);
     const t = now(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, gain), t + 0.006);   // no click at the start
     src.connect(g).connect(S.master); src.start(t);
+    if (dur > 0) { g.gain.setValueAtTime(Math.max(0.0002, gain), t + dur * 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); src.stop(t + dur + 0.02); }
     return { src, g };
   }
   function loopStart(name, gain) {
@@ -189,11 +184,11 @@ export function createSound({ core, storage = localStorage, base = './sfx/' } = 
   // ---- what the simulation does
   const onEvent = e => {
     switch (e.op) {
-      case 'inject': log('drip', { size: e.size, water: e.water }); S.lastGain.drop = 0.45 * mx('drop'); if (mx('drop') > 0) drip({ pitch: SIZE_PITCH[e.size] ?? 1, water: e.water, gain: 0.45 * mx('drop'), wet: false }); break;
-      case 'water': log('plip', { size: e.size, water: e.water }); S.lastGain.water = 0.3 * mx('water'); if (mx('water') > 0) drip({ pitch: (SIZE_PITCH[e.size] ?? 1) * 1.25, water: e.water, gain: 0.3 * mx('water'), wet: true }); break;
-      case 'dry': if (e.on) { log('dryer'); S.lastGain.dryer = 0.5 * mx('dryer'); if (mx('dryer') > 0) loopStart('dryer', 0.5 * mx('dryer')); } else { log('dryerOff'); loopStop('dryer'); if (mx('dryer') > 0) play('dryerOff', { gain: 0.4 * mx('dryer') }); } break;
-      case 'dampen': log('brush'); S.lastGain.brush = 0.5 * mx('brush'); if (mx('brush') > 0) play('brush', { gain: 0.5 * mx('brush') }); break;
-      case 'paper': case 'clear': case 'open': log('paper'); S.lastGain.paper = 0.6 * mx('paper'); if (mx('paper') > 0) play('paper', { gain: 0.6 * mx('paper') }); break;
+      case 'inject': log('drip', { size: e.size, water: e.water }); S.lastGain.drop = 0.3 * mx('drop'); if (mx('drop') > 0) drip({ pitch: SIZE_PITCH[e.size] ?? 1, water: e.water, gain: 0.3 * mx('drop'), wet: false }); break;
+      case 'water': log('plip', { size: e.size, water: e.water }); S.lastGain.water = 0.31 * mx('water'); if (mx('water') > 0) drip({ pitch: (SIZE_PITCH[e.size] ?? 1) * 1.25, water: e.water, gain: 0.31 * mx('water'), wet: true }); break;
+      case 'dry': if (e.on) { log('dryer'); S.lastGain.dryer = 0.32 * mx('dryer'); if (mx('dryer') > 0) loopStart('dryer', 0.32 * mx('dryer')); } else { log('dryerOff'); loopStop('dryer'); if (mx('dryer') > 0) play('dryerOff', { gain: 0.26 * mx('dryer') }); } break;
+      case 'dampen': log('brush'); S.lastGain.brush = 0.32 * mx('brush'); if (mx('brush') > 0) play('brush', { gain: 0.32 * mx('brush') }); break;
+      case 'paper': case 'clear': case 'open': log('paper'); S.lastGain.paper = 0.3 * mx('paper'); if (mx('paper') > 0) play('paper', { gain: 0.3 * mx('paper') }); break;
     }
   };
   // one representative sound per mix key, for the settings sliders
@@ -207,23 +202,23 @@ export function createSound({ core, storage = localStorage, base = './sfx/' } = 
 
   // ---- what the player does with the props (game.js calls these)
   const ui = {
-    tin: () => { log('tin'); S.lastGain.tin = 0.5 * mx('tin'); if (mx('tin') > 0) play('tin', { gain: 0.5 * mx('tin'), rate: rnd(0.95, 1.08) }); },
-    water: () => { log('water'); S.lastGain.jar = 0.45 * mx('jar'); if (mx('jar') > 0) play('water', { gain: 0.45 * mx('jar') }); },
+    tin: () => { log('tin'); S.lastGain.tin = 0.35 * mx('tin'); if (mx('tin') > 0) play('tin', { gain: 0.35 * mx('tin'), rate: rnd(0.95, 1.08) }); },
+    water: () => { log('water'); S.lastGain.jar = 0.3 * mx('jar'); if (mx('jar') > 0) play('water', { gain: 0.3 * mx('jar') }); },
     pad: () => { const t = performance.now(); if (t - S.lastPad < 70) return; S.lastPad = t; log('tick'); tick(0.05); },
     hold: () => { log('fill'); fillStart(); },
     release: () => fillStop(),
     undo: () => { log('undo'); whoosh(); },
-    paper: () => { log('paper'); S.lastGain.paper = 0.6 * mx('paper'); if (mx('paper') > 0) play('paper', { gain: 0.6 * mx('paper') }); },
-    tape: () => { log('tape'); S.lastGain.tape = 0.5 * mx('tape'); if (mx('tape') > 0) play('tape', { gain: 0.5 * mx('tape') }); },
+    paper: () => { log('paper'); S.lastGain.paper = 0.3 * mx('paper'); if (mx('paper') > 0) play('paper', { gain: 0.3 * mx('paper') }); },
+    tape: () => { log('tape'); S.lastGain.tape = 0.32 * mx('tape'); if (mx('tape') > 0) play('tape', { gain: 0.32 * mx('tape') }); },
     size: () => { log('tick'); tick(0.06); },
-    salt: fx('salt', k => grains(26, 0.45, 0.09 * k)),
-    alcohol: fx('alcohol', k => { burst({ dur: 0.35, f: 2600, to: 900, q: 1.2, gain: 0.07 * k }); for (let i = 0; i < 6; i++) burst({ at: 0.08 + i * rnd(0.04, 0.08), dur: 0.03, f: rnd(1800, 3200), q: 8, gain: 0.05 * k }); }),
-    spray: fx('spray', k => { for (let i = 0; i < 3; i++) burst({ at: i * 0.2, dur: 0.16, f: 5200, q: 0.9, gain: 0.08 * k, type: 'highpass' }); }),
-    spatter: fx('spatter', k => { burst({ dur: 0.08, f: 1400, to: 3000, q: 1, gain: 0.06 * k }); for (let i = 0; i < 6; i++) setTimeout(() => { if (S.ctx) synthDrip({ pitch: rnd(1.5, 2.3), water: 0.1, gain: 0.07 * k }); }, 60 + i * rnd(25, 60)); }),
-    // a part came right: a note a step higher for each part right so far, so a painting climbs as it fills
-    chime: (n = 0) => { log('chime'); const k = mx('chime'); S.lastGain.chime = 0.11 * k; if (k > 0 && ensure()) bell(PENTA[Math.min(PENTA.length - 1, n)], { gain: 0.11 * k }); },
-    // the painting done: notes going up when it reaches the line, one low and short when it does not
-    done: (pass = true) => { log('done', { pass }); const k = mx('chime'); if (!(k > 0) || !ensure()) return; if (pass) [0, 2, 4, 5].forEach((j, i) => bell(PENTA[j] / 2, { at: i * 0.13, gain: 0.12 * k, dur: 1.8 })); else bell(PENTA[0] / 2, { gain: 0.08 * k, dur: 0.9 }); },
+    salt: fx('salt', k => play('salt', { gain: 0.3 * k })),   // a recorded pinch of salt (12-19)
+        alcohol: fx('alcohol', k => { for (let i = 0; i < 3; i++) later(i * 120, () => play('pipette', { gain: 0.15 * k, rate: rnd(0.95, 1.15) })); }),   // three dropper drops
+        spray: fx('spray', k => play('spray', { gain: 0.3 * k })),
+        spatter: fx('spatter', k => { play('flick', { gain: 0.3 * k }); later(rnd(60, 90), () => play('flick', { gain: 0.18 * k, rate: rnd(1.15, 1.3) })); }),   // a flick of water
+    // a part came right: the tin rings a step higher for each part right so far, so a painting climbs as it fills
+        chime: (n = 0) => { log('chime'); const k = mx('chime'); S.lastGain.chime = 0.33 * k; if (k > 0 && ensure()) play('ding', { gain: 0.33 * k, rate: STEP[Math.min(STEP.length - 1, n)] }); },
+    // the painting done: three rising rings when it reaches the line, one low ring when it does not
+        done: (pass = true) => { log('done', { pass }); const k = mx('chime'); if (!(k > 0) || !ensure()) return; if (pass) [0, 2, 4].forEach((j, i) => later(i * 170, () => play('kalimba', { gain: 0.2 * k, rate: STEP[j] }))); else play('knock', { gain: 0.25 * k }); },
   };
 
   function applyGain() { if (S.master) S.master.gain.setTargetAtTime(S.muted ? 0 : S.volume, now(), 0.02); }
